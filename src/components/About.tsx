@@ -2,6 +2,7 @@ import WordsPullUpMultiStyle from "./WordsPullUpMultiStyle";
 import AnimatedParagraph from "./about/AnimatedParagraph";
 import StoryAccent from "./about/StoryAccent";
 import StoryPrinciples from "./about/StoryPrinciples";
+import TeamPortraits from "./about/TeamPortraits";
 import {
   ABOUT_HEADING_SEGMENTS,
   ABOUT_SECONDARY_TEXT,
@@ -39,6 +40,8 @@ export function About() {
           <p className="mx-auto mt-5 max-w-2xl text-xs leading-relaxed text-primary/80 sm:text-sm md:text-base">
             {ABOUT_SECONDARY_TEXT}
           </p>
+
+          <TeamPortraits />
 
           <StoryPrinciples />
 

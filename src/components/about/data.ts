@@ -29,3 +29,20 @@ export const STORY_PRINCIPLES = [
     description: "Every detail supports your business goals.",
   },
 ];
+
+export const TEAM_MEMBERS = [
+  {
+    name: "Hamza",
+    image: "/images/hamza.jpeg",
+    alt: "Portrait of Hamza from StackCraft Studios",
+    width: 812,
+    height: 1015,
+  },
+  {
+    name: "Aakif",
+    image: "/images/aakif.jpg",
+    alt: "Portrait of Aakif from StackCraft Studios",
+    width: 1600,
+    height: 1600,
+  },
+];
