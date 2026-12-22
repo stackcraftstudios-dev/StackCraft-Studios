@@ -15,7 +15,7 @@ export function HomePage() {
       <HomeProcess />
       <HomeDetails />
       <HomeFaq />
-      <CallToAction />
+      <CallToAction eyebrow="Start a project" />
     </>
   );
 }

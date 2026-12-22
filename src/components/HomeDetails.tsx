@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionReveal from "./SectionReveal";
-import TiltCard from "./TiltCard";
 import { STUDIO_VALUES } from "../data/values";
 
 interface HomeDetailsProps {
@@ -41,19 +40,24 @@ export function HomeDetails({ standalone = false }: HomeDetailsProps) {
             />
           </Link>
         </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {STUDIO_VALUES.map((value) => (
-            <TiltCard key={value.number} className="h-full">
-              <article className="h-full rounded-2xl border border-primary/10 bg-[#101010] p-6 sm:p-8">
-                <span className="text-xs text-primary/80">{value.number}</span>
-                <h3 className="mt-8 text-xl font-medium text-primary">
-                  {value.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-primary/80">
-                  {value.description}
-                </p>
-              </article>
-            </TiltCard>
+        <div className="grid md:grid-cols-3">
+          {STUDIO_VALUES.map((value, index) => (
+            <article
+              key={value.number}
+              className={`border-t border-primary/20 py-7 md:py-8 ${
+                index === 0
+                  ? "md:pr-8"
+                  : "md:border-l md:border-primary/20 md:pl-8"
+              }`}
+            >
+              <span className="text-xs text-primary/70">{value.number}</span>
+              <h3 className="mt-6 font-serif text-2xl italic text-primary sm:text-3xl">
+                {value.title}
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-primary/80 sm:text-base">
+                {value.description}
+              </p>
+            </article>
           ))}
         </div>
       </SectionReveal>

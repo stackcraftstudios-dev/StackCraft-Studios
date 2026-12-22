@@ -23,17 +23,8 @@ export function VideoFeatureCard({ index }: VideoFeatureCardProps) {
       initial={reduceMotion ? "visible" : "hidden"}
       animate={reduceMotion || inView ? "visible" : "hidden"}
       custom={index}
-      whileHover={
-        reduceMotion
-          ? undefined
-          : {
-              y: -6,
-              boxShadow: "0 24px 60px rgba(222, 219, 200, 0.08)",
-              transition: { duration: 0.25, ease: CARD_EASE },
-            }
-      }
       aria-labelledby="feature-video-title"
-      className="group relative min-h-[280px] overflow-hidden rounded-2xl lg:h-[480px] lg:min-h-0"
+      className="group relative min-h-[320px] overflow-hidden lg:h-full lg:min-h-[560px]"
     >
       <motion.video
         ref={videoRef}

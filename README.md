@@ -6,7 +6,7 @@ Contact: [stackcraftstudios@gmail.com](mailto:stackcraftstudios@gmail.com)
 
 ## Site routes
 
-- `/` — Home with the studio story, portraits, services, process, values, and FAQs
+- `/` — Home with a video hero, editorial studio story, capability list, horizontal process strip, values, and FAQs
 - `/about` — Dedicated editorial About page with the refreshed studio story, principles, and team portraits
 - `/work` — Bold project index with capabilities and a first-conversation checklist
 - `/services` — Split service index, detailed deliverables, and a light FAQ panel
