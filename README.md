@@ -7,13 +7,13 @@ Contact: [stackcraftstudios@gmail.com](mailto:stackcraftstudios@gmail.com)
 ## Site routes
 
 - `/` — Home with the studio story, portraits, services, process, values, and FAQs
-- `/about` — Dedicated About page with the full story and team portraits
-- `/work` — Project directions and what to bring to a first conversation
-- `/services` — Detailed services, deliverables, and FAQs
-- `/approach` — Discovery, design, build, and refinement process
-- `/values` — Dedicated studio values page
-- `/faq` — Dedicated frequently asked questions page
-- `/contact` — Contact form, email contact, copy-email control, and inquiry checklist
+- `/about` — Dedicated editorial About page with the refreshed studio story, principles, and team portraits
+- `/work` — Bold project index with capabilities and a first-conversation checklist
+- `/services` — Split service index, detailed deliverables, and a light FAQ panel
+- `/approach` — Light process hero, timeline, and working-standard checklist
+- `/values` — Manifesto-style values page with a dedicated accessibility panel
+- `/faq` — Numbered FAQ directory with a direct-contact card
+- `/contact` — Split contact hero, validated email-draft form, copy-email control, and inquiry checklist
 
 The app uses client-side routing. `vercel.json` provides the SPA fallback for direct visits to these routes.
 

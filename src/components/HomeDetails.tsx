@@ -2,27 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionReveal from "./SectionReveal";
 import TiltCard from "./TiltCard";
-
-const VALUES = [
-  {
-    number: "01",
-    title: "Clear by design",
-    description:
-      "We prioritize the information and actions that matter, so visitors can understand your business without friction.",
-  },
-  {
-    number: "02",
-    title: "Built for every screen",
-    description:
-      "Responsive layouts and thoughtful component structure help the experience feel consistent on phones, tablets, and desktops.",
-  },
-  {
-    number: "03",
-    title: "Accessible from the start",
-    description:
-      "Semantic structure, keyboard navigation, focus states, and reduced-motion support are part of our working approach.",
-  },
-];
+import { STUDIO_VALUES } from "../data/values";
 
 interface HomeDetailsProps {
   standalone?: boolean;
@@ -62,7 +42,7 @@ export function HomeDetails({ standalone = false }: HomeDetailsProps) {
           </Link>
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {VALUES.map((value) => (
+          {STUDIO_VALUES.map((value) => (
             <TiltCard key={value.number} className="h-full">
               <article className="h-full rounded-2xl border border-primary/10 bg-[#101010] p-6 sm:p-8">
                 <span className="text-xs text-primary/80">{value.number}</span>

@@ -20,22 +20,42 @@ export function ContactPage() {
         eyebrow="Contact"
         title="Let’s build something useful."
         description="Tell us about your business, your audience, and what you want the website to do. We’ll start a conversation from there."
+        variant="split"
+        tone="light"
+        aside={
+          <div className="rounded-3xl bg-black p-6 text-primary sm:p-8">
+            <p className="text-xs uppercase tracking-[0.24em] text-primary/80">
+              Direct email
+            </p>
+            <a
+              href={CONTACT_HREF}
+              className="mt-5 inline-flex min-h-11 max-w-full items-center break-all text-sm underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            <CopyEmailButton />
+            <p className="mt-4 text-xs leading-relaxed text-primary/70">
+              Nothing is sent until you review and send your message.
+            </p>
+          </div>
+        }
       >
-        <a
-          href={CONTACT_HREF}
-          className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-primary py-2 pl-5 pr-3 text-sm font-medium text-black"
+        <Link
+          to="/contact#project-inquiry"
+          className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-black py-2 pl-5 pr-3 text-sm font-medium text-primary"
         >
-          Email StackCraft Studios
+          Start your inquiry
           <ArrowUpRight
             aria-hidden="true"
             className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:-translate-y-0"
           />
-        </a>
+        </Link>
       </PageHero>
 
       <section
+        id="project-inquiry"
         aria-labelledby="contact-form-title"
-        className="bg-black px-4 py-20 sm:px-6 sm:py-28 md:px-8"
+        className="scroll-mt-28 bg-black px-4 py-20 sm:px-6 sm:py-28 md:px-8"
       >
         <SectionReveal className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -53,16 +73,9 @@ export function ContactPage() {
               Share a few details about your business and project. We’ll use them
               to start a useful conversation about the right next step.
             </p>
-            <a
-              href={CONTACT_HREF}
-              className="mt-6 inline-flex min-h-11 max-w-full items-center break-all text-base text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
-            >
-              {CONTACT_EMAIL}
-            </a>
-            <CopyEmailButton />
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-primary/80">
-              Prefer email? Use the address above or the copy button. Nothing is
-              sent until you review and send your message.
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-primary/70">
+              Prefer email? Use the address above or the copy button. The form
+              prepares a draft for you to review.
             </p>
           </div>
           <div className="lg:col-span-7">
@@ -73,20 +86,20 @@ export function ContactPage() {
 
       <section
         aria-labelledby="contact-checklist-title"
-        className="border-y border-primary/10 bg-[#101010] px-4 py-20 sm:px-6 sm:py-28 md:px-8"
+        className="bg-primary px-4 py-20 text-black sm:px-6 sm:py-28 md:px-8"
       >
         <SectionReveal className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.24em] text-primary/80">
+            <p className="text-xs uppercase tracking-[0.24em] text-black/60">
               Before you send
             </p>
             <h2
               id="contact-checklist-title"
-              className="text-3xl font-medium text-primary sm:text-4xl"
+              className="mt-5 text-3xl font-medium text-black sm:text-4xl"
             >
               A useful first email
             </h2>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-primary/80 sm:text-base">
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-black/70 sm:text-base">
               Include as much as you can. If something is missing, that’s okay—
               we can discuss it together.
             </p>
@@ -95,11 +108,11 @@ export function ContactPage() {
             {PROJECT_CHECKLIST.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 border-b border-primary/10 pb-4 text-sm leading-relaxed text-primary/80 last:border-0"
+                className="flex items-start gap-3 border-b border-black/15 pb-4 text-sm leading-relaxed text-black/70 last:border-0"
               >
                 <Check
                   aria-hidden="true"
-                  className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-black"
                 />
                 {item}
               </li>
@@ -113,12 +126,12 @@ export function ContactPage() {
         className="bg-[#101010] px-4 py-20 sm:px-6 sm:py-28 md:px-8"
       >
         <SectionReveal className="mx-auto max-w-4xl">
-          <p className="mb-4 text-xs uppercase tracking-[0.24em] text-primary/80">
+          <p className="text-xs uppercase tracking-[0.24em] text-primary/80">
             What happens next
           </p>
           <h2
             id="next-steps-title"
-            className="text-3xl font-medium text-primary sm:text-4xl"
+            className="mt-5 text-3xl font-medium text-primary sm:text-4xl"
           >
             A simple start, together.
           </h2>

@@ -22,8 +22,8 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   },
   "/about": {
     title: "About — StackCraft Studios",
-    description:
-      "Meet Aakif and Hamza, the two friends behind StackCraft Studios, with 5+ years of web design and development experience.",
+description:
+        "Meet Aakif and Hamza, the two friends behind StackCraft Studios. Discover their studio story, web design and development experience, and shared principles.",
   },
   "/work": {
     title: "Work & Capabilities — StackCraft Studios",

@@ -2,31 +2,31 @@ import type { TextSegment } from "../WordsPullUpMultiStyle";
 
 export const ABOUT_HEADING_SEGMENTS: TextSegment[] = [
   { text: "Two friends.", className: "font-normal" },
-  { text: "One shared goal:", className: "font-serif italic" },
-  { text: "websites that feel right.", className: "font-normal" },
+  { text: "One shared standard:", className: "font-serif italic" },
+  { text: "design and code that work.", className: "font-normal" },
 ];
 
 export const ABOUT_BODY_TEXT =
-  "Aakif and Hamza are the people behind StackCraft Studios. With 5+ years of experience as professional web developers and designers, they bring thoughtful design and reliable code together to turn good ideas into websites that work beautifully.";
+  "StackCraft Studios is a two-friend studio built by Aakif and Hamza. With 5+ years of experience as professional web developers and designers, we bring design and development together to create clear, responsive websites for businesses.";
 
 export const ABOUT_SECONDARY_TEXT =
-  "Not just pretty pages. Every layout, interaction, and detail is designed to help your business look credible, communicate clearly, and grow.";
+  "We care about the details that make a website useful: a clear visual direction, thoughtful interactions, reliable code, and an experience that works across screens.";
 
 export const STORY_PRINCIPLES = [
   {
     number: "01",
-    title: "Design with intention",
-    description: "Every section has a reason to be there.",
+    title: "Clarity before decoration",
+    description: "We make the next step easy for visitors to understand.",
   },
   {
     number: "02",
-    title: "Build with care",
-    description: "Every screen and interaction works smoothly.",
+    title: "Design and code together",
+    description: "The visual direction and the implementation stay connected.",
   },
   {
     number: "03",
-    title: "Grow with clarity",
-    description: "Every detail supports your business goals.",
+    title: "Built for real screens",
+    description: "Responsive layouts and careful interactions come as standard.",
   },
 ];
 
