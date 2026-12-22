@@ -68,7 +68,7 @@ export function Hero() {
         <VideoControl
           videoRef={videoRef}
           label="background video"
-          className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6"
+          className="absolute left-4 top-24 z-20 sm:left-6 md:top-28"
         />
 
         <motion.a
@@ -77,7 +77,7 @@ export function Hero() {
           initial={reduceMotion ? false : { opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.9, ease: HERO_EASE }}
-          className="absolute left-6 top-24 z-10 hidden items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-primary/70 sm:inline-flex"
+          className="absolute left-6 top-44 z-10 hidden items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-primary/70 sm:inline-flex"
         >
           <span>Scroll to explore</span>
           <motion.span
