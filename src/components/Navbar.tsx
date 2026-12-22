@@ -1,13 +1,14 @@
 import { type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { WORD_PULL_UP_EASE } from "../animation/wordsPullUp";
+import { CONTACT_HREF } from "../constants";
 
 const NAV_ITEMS = [
-  "Our story",
-  "Collective",
-  "Workshops",
-  "Programs",
-  "Inquiries",
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#features" },
+  { label: "Work", href: "#features" },
+  { label: "Approach", href: "#about" },
+  { label: "Contact", href: CONTACT_HREF },
 ];
 
 const linkStyle: CSSProperties = {
@@ -31,7 +32,7 @@ export function Navbar() {
       <ul className="flex items-center bg-black rounded-b-2xl md:rounded-b-3xl px-4 py-2 md:px-8 gap-3 sm:gap-6 md:gap-12 lg:gap-14">
         {NAV_ITEMS.map((item, index) => (
           <motion.li
-            key={item}
+            key={item.label}
             initial={{ y: -8, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{
@@ -41,7 +42,7 @@ export function Navbar() {
             }}
           >
             <a
-              href="#"
+              href={item.href}
               className="text-[10px] sm:text-xs md:text-sm transition-colors duration-200"
               style={linkStyle}
               onMouseEnter={(event) => {
@@ -57,7 +58,7 @@ export function Navbar() {
                 event.currentTarget.style.color = linkStyle.color!;
               }}
             >
-              {item}
+              {item.label}
             </a>
           </motion.li>
         ))}

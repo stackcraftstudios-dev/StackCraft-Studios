@@ -3,6 +3,7 @@ import AnimatedParagraph from "./about/AnimatedParagraph";
 import { ABOUT_HEADING_SEGMENTS } from "./about/data";
 import AmbientGlow from "./AmbientGlow";
 import SectionReveal from "./SectionReveal";
+import { CONTACT_EMAIL, CONTACT_HREF } from "../constants";
 
 export function About() {
   return (
@@ -15,7 +16,7 @@ export function About() {
       <SectionReveal className="mx-auto max-w-6xl">
         <div className="bg-[#101010] rounded-3xl px-6 sm:px-10 md:px-16 py-16 sm:py-24 text-center">
           <p className="text-primary text-[10px] sm:text-xs mb-8 sm:mb-10">
-            Visual arts
+            Our story
           </p>
 
           <WordsPullUpMultiStyle
@@ -25,6 +26,14 @@ export function About() {
           />
 
           <AnimatedParagraph />
+
+          <a
+            href={CONTACT_HREF}
+            aria-label="Email StackCraft Studios"
+            className="mt-6 inline-block break-all text-xs sm:text-sm text-primary/70 transition-colors duration-300 hover:text-primary hover:underline"
+          >
+            {CONTACT_EMAIL}
+          </a>
         </div>
       </SectionReveal>
     </section>

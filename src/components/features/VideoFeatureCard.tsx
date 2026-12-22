@@ -48,7 +48,7 @@ export function VideoFeatureCard({ index }: VideoFeatureCardProps) {
           className="text-lg sm:text-xl font-medium transition-transform duration-500 group-hover:-translate-y-1"
           style={{ color: "#E1E0CC" }}
         >
-          Your creative canvas.
+          Websites built for business.
         </span>
       </div>
     </motion.article>

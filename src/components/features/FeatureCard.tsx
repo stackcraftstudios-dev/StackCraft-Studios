@@ -3,12 +3,13 @@ import { motion, useInView } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { CARD_EASE, cardEntranceVariants } from "../../animation/cards";
 import type { TextCardData } from "./data";
+import { CONTACT_HREF, STUDIO_NAME } from "../../constants";
 
 function LearnMore({ title }: { title: string }) {
   return (
     <a
-      href="#features"
-      aria-label={`Learn more about ${title}`}
+      href={CONTACT_HREF}
+      aria-label={`Discuss ${title} with ${STUDIO_NAME}`}
       className="group inline-flex items-center gap-1.5 text-primary text-xs sm:text-sm mt-5"
     >
       Learn more

@@ -9,6 +9,7 @@ import { ArrowRight } from "lucide-react";
 import Navbar from "./Navbar";
 import WordsPullUp from "./WordsPullUp";
 import AmbientGlow from "./AmbientGlow";
+import { CONTACT_HREF, STUDIO_NAME } from "../constants";
 
 const HERO_VIDEO =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4";
@@ -60,11 +61,14 @@ export function Hero() {
               className="col-span-12 md:col-span-8"
               style={{ color: "#E1E0CC" }}
             >
+              <span className="mb-3 block text-[10px] sm:text-xs uppercase tracking-[0.24em] text-primary/70">
+                {STUDIO_NAME}
+              </span>
               <WordsPullUp
-                text="Prisma"
+                text="StackCraft"
                 headingLevel={1}
                 showAsterisk
-                className="text-[26vw] sm:text-[24vw] md:text-[22vw] lg:text-[20vw] xl:text-[19vw] 2xl:text-[20vw] font-medium leading-[0.85] tracking-[-0.07em]"
+                className="text-[18vw] sm:text-[16vw] md:text-[14vw] lg:text-[13vw] xl:text-[12vw] 2xl:text-[13vw] font-medium leading-[0.85] tracking-[-0.07em]"
               />
             </div>
 
@@ -76,15 +80,15 @@ export function Hero() {
                 className="text-primary/70 text-xs sm:text-sm md:text-base text-right"
                 style={{ lineHeight: 1.2 }}
               >
-                Prisma is a worldwide network of visual artists, filmmakers and
-                storytellers bound not by place, status or labels but by passion
-                and hunger to unlock potential through our unique perspectives.
+                {STUDIO_NAME} is a two-friend studio of professional web
+                developers and designers with 5+ years of experience. We build
+                fast, beautiful websites that help businesses grow.
               </motion.p>
 
               <motion.a
-                id="join-the-lab"
-                href="#"
-                aria-label="Join the Prisma lab"
+                id="contact"
+                href={CONTACT_HREF}
+                aria-label={`Start a project with ${STUDIO_NAME}`}
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.7, ease: HERO_EASE }}
@@ -99,10 +103,13 @@ export function Hero() {
                 className="group inline-flex items-center gap-2 hover:gap-3 transition-all duration-300 bg-primary rounded-full pl-5 pr-2 py-2"
               >
                 <span className="text-black font-medium text-sm sm:text-base">
-                  Join the lab
+                  Start a project
                 </span>
                 <span className="bg-black rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <ArrowRight className="text-primary w-4 h-4 sm:w-5 sm:h-5" />
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="text-primary w-4 h-4 sm:w-5 sm:h-5"
+                  />
                 </span>
               </motion.a>
             </div>

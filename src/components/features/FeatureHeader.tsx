@@ -1,11 +1,11 @@
 import WordsPullUpMultiStyle from "../WordsPullUpMultiStyle";
 
 const PRIMARY_SEGMENTS = [
-  { text: "Studio-grade workflows for visionary creators.", className: "" },
+  { text: "Websites designed and built for businesses.", className: "" },
 ];
 
 const SECONDARY_SEGMENTS = [
-  { text: "Built for pure vision. Powered by art.", className: "" },
+  { text: "Thoughtful design. Reliable code. Real results.", className: "" },
 ];
 
 export function FeatureHeader() {
@@ -14,7 +14,7 @@ export function FeatureHeader() {
       className="text-center mb-12 sm:mb-16"
       role="heading"
       aria-level={2}
-      aria-label="Studio-grade workflows for visionary creators. Built for pure vision. Powered by art."
+      aria-label="Websites designed and built for businesses. Thoughtful design. Reliable code. Real results."
     >
       <WordsPullUpMultiStyle
         className="w-full text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal text-primary"

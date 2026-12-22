@@ -46,7 +46,7 @@ export function WordsPullUp({
                 {word}
               </motion.span>
             </span>
-            {showAsterisk && isLast && word.endsWith("a") ? (
+            {showAsterisk && isLast ? (
               <span
                 aria-hidden="true"
                 className="absolute top-[0.65em] -right-[0.3em] text-[0.31em]"
