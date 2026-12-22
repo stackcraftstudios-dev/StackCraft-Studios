@@ -5,7 +5,15 @@ import { FAQS } from "../data/site";
 
 const HOME_FAQS = FAQS.slice(0, 3);
 
-export function HomeFaq() {
+interface HomeFaqProps {
+  standalone?: boolean;
+}
+
+export function HomeFaq({ standalone = false }: HomeFaqProps) {
+  const faqs = standalone ? FAQS : HOME_FAQS;
+  const faqHref = standalone ? "/services" : "/faq";
+  const faqLabel = standalone ? "Explore services" : "Read all FAQs";
+
   return (
     <section
       aria-labelledby="home-faq-title"
@@ -27,10 +35,10 @@ export function HomeFaq() {
             full service details, take a look at our services page.
           </p>
           <Link
-            to="/services"
+            to={faqHref}
             className="group mt-7 inline-flex min-h-11 items-center gap-2 text-sm text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
           >
-            Explore services
+            {faqLabel}
             <ArrowUpRight
               aria-hidden="true"
               className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:-translate-y-0"
@@ -38,7 +46,7 @@ export function HomeFaq() {
           </Link>
         </div>
         <div className="divide-y divide-primary/15 border-y border-primary/15 lg:col-span-7">
-          {HOME_FAQS.map((faq) => (
+          {faqs.map((faq) => (
             <details key={faq.question} className="group py-1">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-md py-4 text-left text-base font-medium text-primary sm:text-lg">
                 <span>{faq.question}</span>

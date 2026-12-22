@@ -5,20 +5,25 @@ import ScrollProgress from "./components/ScrollProgress";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
 import WorkPage from "./pages/WorkPage";
 import ServicesPage from "./pages/ServicesPage";
 import ApproachPage from "./pages/ApproachPage";
+import ValuesPage from "./pages/ValuesPage";
+import FaqPage from "./pages/FaqPage";
 import ContactPage from "./pages/ContactPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
-const PAGE_META: Record<
-  string,
-  { title: string; description: string }
-> = {
+const PAGE_META: Record<string, { title: string; description: string }> = {
   "/": {
     title: "StackCraft Studios — Web Design & Development",
     description:
       "StackCraft Studios is a two-friend studio of professional web developers and designers with 5+ years of experience building websites for businesses.",
+  },
+  "/about": {
+    title: "About — StackCraft Studios",
+    description:
+      "Meet Aakif and Hamza, the two friends behind StackCraft Studios, with 5+ years of web design and development experience.",
   },
   "/work": {
     title: "Work & Capabilities — StackCraft Studios",
@@ -35,6 +40,16 @@ const PAGE_META: Record<
     description:
       "Discover StackCraft Studios’ clear approach to discovering, designing, building, and refining accessible business websites.",
   },
+  "/values": {
+    title: "Our Values — StackCraft Studios",
+    description:
+      "Explore the clear design, responsive building, and accessibility principles behind StackCraft Studios.",
+  },
+  "/faq": {
+    title: "FAQs — StackCraft Studios",
+    description:
+      "Answers about working with StackCraft Studios, existing brands, website improvements, and content.",
+  },
   "/contact": {
     title: "Contact — StackCraft Studios",
     description:
@@ -43,11 +58,13 @@ const PAGE_META: Record<
 };
 
 function getPageMeta(pathname: string) {
-  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+  const normalizedPath =
+    pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
   return (
     PAGE_META[normalizedPath] ?? {
       title: "Page Not Found — StackCraft Studios",
-      description: "The requested page could not be found. Return to StackCraft Studios.",
+      description:
+        "The requested page could not be found. Return to StackCraft Studios.",
     }
   );
 }
@@ -97,9 +114,12 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="bg-black">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/approach" element={<ApproachPage />} />
+          <Route path="/values" element={<ValuesPage />} />
+          <Route path="/faq" element={<FaqPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

@@ -5,15 +5,14 @@ import { Link, useLocation } from "react-router-dom";
 import { WORD_PULL_UP_EASE } from "../animation/wordsPullUp";
 
 const NAV_ITEMS = [
-  { label: "About", to: "/#about" },
+  { label: "About", to: "/about" },
   { label: "Services", to: "/services" },
   { label: "Work", to: "/work" },
   { label: "Approach", to: "/approach" },
   { label: "Contact", to: "/contact" },
 ];
 
-function isCurrentItem(to: string, pathname: string, hash: string) {
-  if (to === "/#about") return pathname === "/" && hash === "#about";
+function isCurrentItem(to: string, pathname: string) {
   return pathname === to;
 }
 
@@ -50,11 +49,7 @@ export function Navbar() {
       }
     >
       {NAV_ITEMS.map((item, index) => {
-        const current = isCurrentItem(
-          item.to,
-          location.pathname,
-          location.hash,
-        );
+        const current = isCurrentItem(item.to, location.pathname);
 
         return (
           <motion.li

@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
+import TiltCard from "../TiltCard";
 import { CARD_EASE, cardEntranceVariants } from "../../animation/cards";
 import type { TextCardData } from "./data";
 import { STUDIO_NAME } from "../../constants";
@@ -34,8 +35,9 @@ export function FeatureCard({ data, index }: FeatureCardProps) {
   const titleId = `feature-title-${data.number}`;
 
   return (
-    <motion.article
-      ref={ref}
+    <TiltCard className="h-full">
+      <motion.article
+        ref={ref}
       variants={cardEntranceVariants}
       initial={reduceMotion ? "visible" : "hidden"}
       animate={reduceMotion || inView ? "visible" : "hidden"}
@@ -91,7 +93,8 @@ export function FeatureCard({ data, index }: FeatureCardProps) {
 
         <LearnMore title={data.title} slug={data.slug} />
       </div>
-    </motion.article>
+      </motion.article>
+    </TiltCard>
   );
 }
 

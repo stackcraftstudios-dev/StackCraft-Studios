@@ -2,9 +2,12 @@ import { Link } from "react-router-dom";
 import { CONTACT_EMAIL, CONTACT_HREF, STUDIO_NAME } from "../constants";
 
 const FOOTER_LINKS = [
+  { label: "About", to: "/about" },
   { label: "Services", to: "/services" },
   { label: "Work", to: "/work" },
+  { label: "Values", to: "/values" },
   { label: "Approach", to: "/approach" },
+  { label: "FAQs", to: "/faq" },
   { label: "Contact", to: "/contact" },
 ];
 
