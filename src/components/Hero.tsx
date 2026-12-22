@@ -5,11 +5,12 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import WordsPullUp from "./WordsPullUp";
 import AmbientGlow from "./AmbientGlow";
 import VideoControl from "./VideoControl";
+import HeroStudioPanel from "./HeroStudioPanel";
 import { STUDIO_NAME } from "../constants";
 
 const HERO_VIDEO =
@@ -27,6 +28,8 @@ export function Hero() {
   });
   const videoY = useTransform(scrollYProgress, [0, 1], [0, 80]);
   const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const panelY = useTransform(scrollYProgress, [0, 1], [0, -48]);
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, 24]);
 
   return (
     <section
@@ -50,6 +53,7 @@ export function Hero() {
         />
 
         <AmbientGlow className="-left-24 top-1/4 h-72 w-72" />
+        <AmbientGlow className="-right-24 top-1/3 h-80 w-80" delay={4} />
 
         <div
           aria-hidden="true"
@@ -64,10 +68,37 @@ export function Hero() {
         <VideoControl
           videoRef={videoRef}
           label="background video"
-          className="absolute right-4 top-24 z-20 sm:right-6 md:top-28"
+          className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6"
         />
 
-        <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8 lg:p-10">
+        <motion.a
+          href="#about"
+          aria-label="Scroll to our story"
+          initial={reduceMotion ? false : { opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.9, ease: HERO_EASE }}
+          className="absolute left-6 top-24 z-10 hidden items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-primary/70 sm:inline-flex"
+        >
+          <span>Scroll to explore</span>
+          <motion.span
+            aria-hidden="true"
+            animate={
+              reduceMotion ? undefined : { y: [0, 5, 0] }
+            }
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ArrowDown className="h-4 w-4" />
+          </motion.span>
+        </motion.a>
+
+        <motion.div
+          className="absolute right-8 top-28 z-10 hidden w-64 lg:block xl:right-12"
+          style={reduceMotion ? undefined : { y: panelY }}
+        >
+          <HeroStudioPanel />
+        </motion.div>
+
+        <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-6 md:p-8 lg:p-10">
           <div className="grid grid-cols-12 items-end gap-4">
             <div
               className="col-span-12 md:col-span-8"
@@ -76,13 +107,17 @@ export function Hero() {
               <span className="mb-3 block text-[10px] uppercase tracking-[0.24em] text-primary/80 sm:text-xs">
                 {STUDIO_NAME}
               </span>
-              <WordsPullUp
-                id="hero-title"
-                text="StackCraft"
-                headingLevel={1}
-                showAsterisk
-                className="text-[18vw] font-medium leading-[0.85] tracking-[-0.07em] sm:text-[16vw] md:text-[14vw] lg:text-[13vw] xl:text-[12vw] 2xl:text-[13vw]"
-              />
+              <motion.div
+                style={reduceMotion ? undefined : { y: titleY }}
+              >
+                <WordsPullUp
+                  id="hero-title"
+                  text="StackCraft"
+                  headingLevel={1}
+                  showAsterisk
+                  className="text-[18vw] font-medium leading-[0.85] tracking-[-0.07em] sm:text-[16vw] md:text-[14vw] lg:text-[13vw] xl:text-[12vw] 2xl:text-[13vw]"
+                />
+              </motion.div>
             </div>
 
             <div className="col-span-12 flex flex-col items-start gap-5 pb-2 md:col-span-4 md:items-end md:gap-6">
@@ -106,7 +141,10 @@ export function Hero() {
                   reduceMotion
                     ? undefined
                     : {
-                        scale: 1.03,
+                        y: -4,
+                        scale: 1.04,
+                        rotateX: 5,
+                        rotateY: -5,
                         transition: { duration: 0.2, ease: HERO_EASE },
                       }
                 }
@@ -118,6 +156,10 @@ export function Hero() {
                         transition: { duration: 0.1, ease: HERO_EASE },
                       }
                 }
+                style={{
+                  transformPerspective: 600,
+                  transformStyle: "preserve-3d",
+                }}
                 className="inline-flex"
               >
                 <Link
