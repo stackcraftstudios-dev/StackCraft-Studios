@@ -1,44 +1,44 @@
 import { useRef } from "react";
-import { motion, useInView, type Variants } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import {
+  wordPullUpVariants,
+  type HeadingLevel,
+} from "../animation/wordsPullUp";
 
 interface WordsPullUpProps {
   text: string;
   className?: string;
   showAsterisk?: boolean;
+  headingLevel?: HeadingLevel;
 }
-
-const wordVariants: Variants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: (i: number) => ({
-    y: 0,
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      delay: i * 0.08,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  }),
-};
 
 export function WordsPullUp({
   text,
   className,
   showAsterisk,
+  headingLevel,
 }: WordsPullUpProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
-  const words = text.split(" ");
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  const headingProps = headingLevel
+    ? {
+        role: "heading" as const,
+        "aria-level": headingLevel,
+        "aria-label": text,
+      }
+    : {};
 
   return (
-    <div ref={ref} className={`flex flex-wrap ${className ?? ""}`}>
+    <div ref={ref} {...headingProps} className={`flex flex-wrap ${className ?? ""}`}>
       {words.map((word, i) => {
         const isLast = i === words.length - 1;
         return (
-          <span key={i} className="relative inline-flex mr-[0.25em]">
+          <span key={`${word}-${i}`} className="relative inline-flex mr-[0.25em]">
             <span className="inline-flex overflow-hidden">
               <motion.span
                 className="inline-block"
-                variants={wordVariants}
+                variants={wordPullUpVariants}
                 initial="hidden"
                 animate={inView ? "visible" : "hidden"}
                 custom={i}
@@ -46,8 +46,11 @@ export function WordsPullUp({
                 {word}
               </motion.span>
             </span>
-            {showAsterisk && isLast ? (
-              <span className="absolute top-[0.65em] -right-[0.3em] text-[0.31em]">
+            {showAsterisk && isLast && word.endsWith("a") ? (
+              <span
+                aria-hidden="true"
+                className="absolute top-[0.65em] -right-[0.3em] text-[0.31em]"
+              >
                 *
               </span>
             ) : null}

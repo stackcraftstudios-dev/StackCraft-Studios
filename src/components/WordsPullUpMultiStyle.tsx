@@ -1,5 +1,9 @@
 import { useRef } from "react";
-import { motion, useInView, type Variants } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import {
+  wordPullUpVariants,
+  type HeadingLevel,
+} from "../animation/wordsPullUp";
 
 export interface TextSegment {
   text: string;
@@ -9,46 +13,48 @@ export interface TextSegment {
 interface WordsPullUpMultiStyleProps {
   segments: TextSegment[];
   className?: string;
+  headingLevel?: HeadingLevel;
 }
-
-const wordVariants: Variants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: (i: number) => ({
-    y: 0,
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      delay: i * 0.08,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  }),
-};
 
 export function WordsPullUpMultiStyle({
   segments,
   className,
+  headingLevel,
 }: WordsPullUpMultiStyleProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
 
-  const flat: { word: string; className?: string }[] = [];
-  segments.forEach((seg) => {
-    seg.text.split(" ").forEach((w) => {
-      if (w.length > 0) flat.push({ word: w, className: seg.className });
-    });
-  });
+  const words = segments.flatMap((segment) =>
+    segment.text
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((word) => ({ word, className: segment.className })),
+  );
+  const label = segments.map((segment) => segment.text).join(" ");
+  const headingProps = headingLevel
+    ? {
+        role: "heading" as const,
+        "aria-level": headingLevel,
+        "aria-label": label,
+      }
+    : {};
 
   return (
     <div
       ref={ref}
+      {...headingProps}
       className={`inline-flex flex-wrap justify-center ${className ?? ""}`}
     >
-      {flat.map((item, i) => (
-        <span key={i} className="relative inline-flex mr-[0.25em]">
+      {words.map((item, i) => (
+        <span
+          key={`${item.word}-${i}`}
+          className="relative inline-flex mr-[0.25em]"
+        >
           <span className="inline-flex overflow-hidden">
             <motion.span
               className={`inline-block ${item.className ?? ""}`}
-              variants={wordVariants}
+              variants={wordPullUpVariants}
               initial="hidden"
               animate={inView ? "visible" : "hidden"}
               custom={i}
