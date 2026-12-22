@@ -39,13 +39,15 @@ export function TeamPortraitPreview({
         whileTap={reduceMotion ? undefined : { scale: 0.98 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         style={{ transformPerspective: 800 }}
-        className={`group relative overflow-hidden rounded-2xl border p-3 shadow-xl ${
-          isLight
-            ? "border-black/15 bg-black/5"
-            : "border-primary/15 bg-black/40"
-        }`}
+        className="group relative"
       >
-        <div className="aspect-square w-full overflow-hidden rounded-xl bg-black/10">
+        <div
+          className={`aspect-square w-full overflow-hidden rounded-lg border ${
+            isLight
+              ? "border-black/10 bg-black/5"
+              : "border-primary/10 bg-black/20"
+          }`}
+        >
           <img
             src={member.image}
             alt={member.alt}
@@ -53,16 +55,12 @@ export function TeamPortraitPreview({
             height={member.height}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-white/25 via-transparent to-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:hidden"
-        />
         <Heading
-          className={`mt-3 text-center text-sm font-medium ${
-            isLight ? "text-black" : "text-primary"
+          className={`mt-2 text-center text-sm font-medium ${
+            isLight ? "text-black/80" : "text-primary/80"
           }`}
         >
           {member.name}
