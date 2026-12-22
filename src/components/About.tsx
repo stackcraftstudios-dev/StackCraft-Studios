@@ -9,19 +9,21 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-black px-4 sm:px-6 md:px-8 py-20 sm:py-28 md:py-36"
+      aria-labelledby="about-title"
+      className="relative overflow-hidden bg-black px-4 py-20 sm:px-6 sm:py-28 md:px-8 md:py-36"
     >
       <AmbientGlow className="-left-24 top-1/3 h-72 w-72" delay={3} />
 
       <SectionReveal className="mx-auto max-w-6xl">
-        <div className="bg-[#101010] rounded-3xl px-6 sm:px-10 md:px-16 py-16 sm:py-24 text-center">
-          <p className="text-primary text-[10px] sm:text-xs mb-8 sm:mb-10">
+        <div className="rounded-3xl bg-[#101010] px-6 py-16 text-center sm:px-10 sm:py-24 md:px-16">
+          <p className="mb-8 text-[10px] text-primary/80 sm:mb-10 sm:text-xs">
             Our story
           </p>
 
           <WordsPullUpMultiStyle
+            id="about-title"
             headingLevel={2}
-            className="w-full text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl max-w-3xl mx-auto leading-[0.95] sm:leading-[0.9]"
+            className="mx-auto w-full max-w-3xl text-3xl leading-[0.95] sm:text-4xl sm:leading-[0.9] md:text-5xl lg:text-6xl xl:text-7xl"
             segments={ABOUT_HEADING_SEGMENTS}
           />
 
@@ -30,7 +32,7 @@ export function About() {
           <a
             href={CONTACT_HREF}
             aria-label="Email StackCraft Studios"
-            className="mt-6 inline-block break-all text-xs sm:text-sm text-primary/70 transition-colors duration-300 hover:text-primary hover:underline"
+            className="mt-6 inline-flex min-h-11 items-center break-all text-xs text-primary/80 transition-colors duration-300 hover:text-primary hover:underline sm:text-sm"
           >
             {CONTACT_EMAIL}
           </a>

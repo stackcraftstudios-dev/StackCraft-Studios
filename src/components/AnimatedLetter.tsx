@@ -1,4 +1,9 @@
-import { motion, useTransform, type MotionValue } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 
 interface AnimatedLetterProps {
   char: string;
@@ -7,10 +12,14 @@ interface AnimatedLetterProps {
 }
 
 export function AnimatedLetter({ char, progress, range }: AnimatedLetterProps) {
-  const opacity = useTransform(progress, range, [0.2, 1]);
+  const reduceMotion = useReducedMotion();
+  const opacity = useTransform(progress, range, [0.75, 1]);
 
   return (
-    <motion.span style={{ opacity }} className="inline-block">
+    <motion.span
+      style={reduceMotion ? undefined : { opacity }}
+      className="inline-block"
+    >
       {char}
     </motion.span>
   );

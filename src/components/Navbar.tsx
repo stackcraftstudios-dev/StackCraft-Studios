@@ -1,69 +1,125 @@
-import { type CSSProperties } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Link, useLocation } from "react-router-dom";
 import { WORD_PULL_UP_EASE } from "../animation/wordsPullUp";
-import { CONTACT_HREF } from "../constants";
 
 const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#features" },
-  { label: "Work", href: "#features" },
-  { label: "Approach", href: "#about" },
-  { label: "Contact", href: CONTACT_HREF },
+  { label: "About", to: "/#about" },
+  { label: "Services", to: "/services" },
+  { label: "Work", to: "/work" },
+  { label: "Approach", to: "/approach" },
+  { label: "Contact", to: "/contact" },
 ];
 
-const linkStyle: CSSProperties = {
-  color: "rgba(225, 224, 204, 0.8)",
-};
-
-const linkHoverStyle: CSSProperties = {
-  color: "#E1E0CC",
-};
+function isCurrentItem(to: string, pathname: string, hash: string) {
+  if (to === "/#about") return pathname === "/" && hash === "#about";
+  return pathname === to;
+}
 
 export function Navbar() {
-  return (
-    <motion.nav
-      aria-label="Primary navigation"
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: WORD_PULL_UP_EASE }}
-      style={{ x: "-50%" }}
-      className="absolute top-0 left-1/2 z-30"
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const location = useLocation();
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
+  const renderLinks = (mobile = false) => (
+    <ul
+      className={
+        mobile
+          ? "flex flex-col gap-1"
+          : "flex items-center gap-3 px-4 py-2 sm:gap-6 md:gap-8 lg:gap-10"
+      }
     >
-      <ul className="flex items-center bg-black rounded-b-2xl md:rounded-b-3xl px-4 py-2 md:px-8 gap-3 sm:gap-6 md:gap-12 lg:gap-14">
-        {NAV_ITEMS.map((item, index) => (
+      {NAV_ITEMS.map((item, index) => {
+        const current = isCurrentItem(
+          item.to,
+          location.pathname,
+          location.hash,
+        );
+
+        return (
           <motion.li
             key={item.label}
-            initial={{ y: -8, opacity: 0 }}
+            initial={
+              !mobile && !reduceMotion ? { y: -8 } : false
+            }
             animate={{ y: 0, opacity: 1 }}
             transition={{
               duration: 0.4,
-              delay: 0.15 + index * 0.08,
+              delay: !mobile && !reduceMotion ? 0.15 + index * 0.08 : 0,
               ease: WORD_PULL_UP_EASE,
             }}
           >
-            <a
-              href={item.href}
-              className="text-[10px] sm:text-xs md:text-sm transition-colors duration-200"
-              style={linkStyle}
-              onMouseEnter={(event) => {
-                event.currentTarget.style.color = linkHoverStyle.color!;
-              }}
-              onMouseLeave={(event) => {
-                event.currentTarget.style.color = linkStyle.color!;
-              }}
-              onFocus={(event) => {
-                event.currentTarget.style.color = linkHoverStyle.color!;
-              }}
-              onBlur={(event) => {
-                event.currentTarget.style.color = linkStyle.color!;
-              }}
+            <Link
+              to={item.to}
+              aria-current={current ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className={`inline-flex min-h-11 items-center rounded-md text-xs transition-colors hover:text-primary focus-visible:text-primary sm:text-sm ${
+                mobile ? "w-full px-3" : "px-1"
+              } ${current ? "text-primary" : "text-primary/80"}`}
             >
               {item.label}
-            </a>
+            </Link>
           </motion.li>
-        ))}
-      </ul>
-    </motion.nav>
+        );
+      })}
+    </ul>
+  );
+
+  return (
+    <div className="relative">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls="mobile-navigation"
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        onClick={() => setOpen((value) => !value)}
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/30 bg-black/90 px-3 py-2 text-xs text-primary md:hidden"
+      >
+        {open ? (
+          <X aria-hidden="true" className="h-4 w-4" />
+        ) : (
+          <Menu aria-hidden="true" className="h-4 w-4" />
+        )}
+        <span>{open ? "Close" : "Menu"}</span>
+      </button>
+
+      <nav aria-label="Primary navigation" className="hidden md:block">
+        <div className="rounded-2xl bg-black/90 backdrop-blur-sm md:rounded-3xl">
+          {renderLinks()}
+        </div>
+      </nav>
+
+      {open ? (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="absolute right-0 top-14 w-56 rounded-2xl border border-primary/20 bg-black p-2 shadow-2xl md:hidden"
+        >
+          {renderLinks(true)}
+        </nav>
+      ) : null}
+    </div>
   );
 }
 

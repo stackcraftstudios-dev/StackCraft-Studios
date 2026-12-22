@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   wordPullUpVariants,
   type HeadingLevel,
@@ -10,6 +10,7 @@ interface WordsPullUpProps {
   className?: string;
   showAsterisk?: boolean;
   headingLevel?: HeadingLevel;
+  id?: string;
 }
 
 export function WordsPullUp({
@@ -17,9 +18,11 @@ export function WordsPullUp({
   className,
   showAsterisk,
   headingLevel,
+  id,
 }: WordsPullUpProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
+  const reduceMotion = useReducedMotion();
   const words = text.trim().split(/\s+/).filter(Boolean);
   const headingProps = headingLevel
     ? {
@@ -30,7 +33,12 @@ export function WordsPullUp({
     : {};
 
   return (
-    <div ref={ref} {...headingProps} className={`flex flex-wrap ${className ?? ""}`}>
+    <div
+      id={id}
+      ref={ref}
+      {...headingProps}
+      className={`flex flex-wrap ${className ?? ""}`}
+    >
       {words.map((word, i) => {
         const isLast = i === words.length - 1;
         return (
@@ -39,8 +47,8 @@ export function WordsPullUp({
               <motion.span
                 className="inline-block"
                 variants={wordPullUpVariants}
-                initial="hidden"
-                animate={inView ? "visible" : "hidden"}
+                initial={reduceMotion ? "visible" : "hidden"}
+                animate={reduceMotion || inView ? "visible" : "hidden"}
                 custom={i}
               >
                 {word}

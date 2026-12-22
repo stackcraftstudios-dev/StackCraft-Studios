@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   wordPullUpVariants,
   type HeadingLevel,
@@ -14,15 +14,18 @@ interface WordsPullUpMultiStyleProps {
   segments: TextSegment[];
   className?: string;
   headingLevel?: HeadingLevel;
+  id?: string;
 }
 
 export function WordsPullUpMultiStyle({
   segments,
   className,
   headingLevel,
+  id,
 }: WordsPullUpMultiStyleProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
+  const reduceMotion = useReducedMotion();
 
   const words = segments.flatMap((segment) =>
     segment.text
@@ -42,6 +45,7 @@ export function WordsPullUpMultiStyle({
 
   return (
     <div
+      id={id}
       ref={ref}
       {...headingProps}
       className={`inline-flex flex-wrap justify-center ${className ?? ""}`}
@@ -55,8 +59,8 @@ export function WordsPullUpMultiStyle({
             <motion.span
               className={`inline-block ${item.className ?? ""}`}
               variants={wordPullUpVariants}
-              initial="hidden"
-              animate={inView ? "visible" : "hidden"}
+              initial={reduceMotion ? "visible" : "hidden"}
+              animate={reduceMotion || inView ? "visible" : "hidden"}
               custom={i}
             >
               {item.word}

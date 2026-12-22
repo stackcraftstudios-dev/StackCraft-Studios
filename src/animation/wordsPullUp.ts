@@ -7,7 +7,7 @@ export const WORD_PULL_UP_EASE: [number, number, number, number] = [
 ];
 
 export const wordPullUpVariants: Variants = {
-  hidden: { y: 20, opacity: 0 },
+  hidden: { y: 20, opacity: 1 },
   visible: (index: number) => ({
     y: 0,
     opacity: 1,

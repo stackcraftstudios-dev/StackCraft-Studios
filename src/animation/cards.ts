@@ -3,8 +3,9 @@ import type { Variants } from "framer-motion";
 export const CARD_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const cardEntranceVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.95 },
+  hidden: { y: 20, opacity: 1, scale: 0.95 },
   visible: (index: number) => ({
+    y: 0,
     opacity: 1,
     scale: 1,
     transition: {

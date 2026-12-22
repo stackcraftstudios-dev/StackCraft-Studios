@@ -1,18 +1,111 @@
-import { MotionConfig } from "framer-motion";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Features from "./components/Features";
+import { useEffect } from "react";
+import { MotionConfig, useReducedMotion } from "framer-motion";
+import { Route, Routes, useLocation } from "react-router-dom";
 import ScrollProgress from "./components/ScrollProgress";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
+import HomePage from "./pages/HomePage";
+import WorkPage from "./pages/WorkPage";
+import ServicesPage from "./pages/ServicesPage";
+import ApproachPage from "./pages/ApproachPage";
+import ContactPage from "./pages/ContactPage";
+import NotFoundPage from "./pages/NotFoundPage";
+
+const PAGE_META: Record<
+  string,
+  { title: string; description: string }
+> = {
+  "/": {
+    title: "StackCraft Studios — Web Design & Development",
+    description:
+      "StackCraft Studios is a two-friend studio of professional web developers and designers with 5+ years of experience building websites for businesses.",
+  },
+  "/work": {
+    title: "Work & Capabilities — StackCraft Studios",
+    description:
+      "Explore business website, brand and UI/UX, and development and growth project directions with StackCraft Studios.",
+  },
+  "/services": {
+    title: "Services — StackCraft Studios",
+    description:
+      "Business websites, brand and UI/UX design, development, accessibility, and ongoing website support from StackCraft Studios.",
+  },
+  "/approach": {
+    title: "Our Approach — StackCraft Studios",
+    description:
+      "Discover StackCraft Studios’ clear approach to discovering, designing, building, and refining accessible business websites.",
+  },
+  "/contact": {
+    title: "Contact — StackCraft Studios",
+    description:
+      "Contact Aakif and Hamza at StackCraft Studios about a business website, design project, or website improvement.",
+  },
+};
+
+function getPageMeta(pathname: string) {
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+  return (
+    PAGE_META[normalizedPath] ?? {
+      title: "Page Not Found — StackCraft Studios",
+      description: "The requested page could not be found. Return to StackCraft Studios.",
+    }
+  );
+}
+
+function RouteEffects() {
+  const location = useLocation();
+  const reduceMotion = useReducedMotion();
+  const meta = getPageMeta(location.pathname);
+
+  useEffect(() => {
+    document.title = meta.title;
+    const description = document.querySelector('meta[name="description"]');
+    description?.setAttribute("content", meta.description);
+  }, [meta.description, meta.title]);
+
+  useEffect(() => {
+    const main = document.getElementById("main-content");
+    main?.focus({ preventScroll: true });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const frame = window.requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [location.hash, location.pathname, reduceMotion]);
+
+  return null;
+}
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ScrollProgress />
-      <main className="bg-black">
-        <Hero />
-        <About />
-        <Features />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1} className="bg-black">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/approach" element={<ApproachPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
+      <SiteFooter />
+      <RouteEffects />
     </MotionConfig>
   );
 }

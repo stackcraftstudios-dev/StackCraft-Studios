@@ -9,6 +9,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 html,
@@ -21,13 +22,55 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  min-width: 320px;
+}
+
 #root {
+  min-height: 100vh;
   background-color: #000000;
+}
+
+main:focus {
+  outline: none;
+}
+
+main:focus-visible {
+  outline: 2px solid #dedbc8;
+  outline-offset: -2px;
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid #dedbc8;
+  outline-offset: 4px;
 }
 
 ::selection {
   background: #dedbc8;
   color: #000000;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: #dedbc8;
+  padding: 0.75rem 1rem;
+  color: #000000;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+summary::-webkit-details-marker {
+  display: none;
 }
 
 /* Fractal noise overlay used on top of the hero video */
@@ -58,6 +101,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
   .noise-overlay,

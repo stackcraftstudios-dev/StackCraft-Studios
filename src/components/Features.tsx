@@ -9,11 +9,12 @@ export function Features() {
   return (
     <section
       id="features"
-      className="relative min-h-screen overflow-hidden bg-black px-4 sm:px-6 md:px-8 py-20 sm:py-28"
+      aria-labelledby="features-title"
+      className="relative min-h-screen overflow-hidden bg-black px-4 py-20 sm:px-6 sm:py-28 md:px-8"
     >
       <div
         aria-hidden="true"
-        className="bg-noise absolute inset-0 opacity-[0.15] pointer-events-none"
+        className="bg-noise pointer-events-none absolute inset-0 opacity-[0.15]"
       />
       <AmbientGlow className="-right-24 top-1/3 h-80 w-80" delay={5} />
 
@@ -22,7 +23,7 @@ export function Features() {
           <FeatureHeader />
         </SectionReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-2 md:gap-1">
+        <div className="grid grid-cols-1 gap-3 sm:gap-2 md:grid-cols-2 md:gap-1 lg:grid-cols-4">
           <VideoFeatureCard index={0} />
           {TEXT_CARDS.map((card, index) => (
             <FeatureCard key={card.number} data={card} index={index + 1} />
