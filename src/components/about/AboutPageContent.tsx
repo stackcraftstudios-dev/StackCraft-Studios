@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionReveal from "../SectionReveal";
-import TiltCard from "../TiltCard";
+import TeamPortraitPreview from "./TeamPortraitPreview";
 import {
   ABOUT_BODY_TEXT,
   ABOUT_SECONDARY_TEXT,
@@ -84,35 +84,14 @@ export function AboutPageContent() {
             </div>
             <p className="text-sm text-primary/80">Aakif + Hamza</p>
           </div>
-          <div className="mt-8 grid gap-4 lg:grid-cols-2">
-            {TEAM_MEMBERS.map((member) => (
-              <TiltCard key={member.name} className="h-full">
-                <article className="grid h-full gap-6 rounded-3xl border border-primary/15 bg-black/40 p-5 sm:grid-cols-[minmax(0,200px)_1fr] sm:items-center sm:p-6 xl:grid-cols-[minmax(0,240px)_1fr]">
-                  <div className="mx-auto aspect-[4/5] w-full max-w-[240px] overflow-hidden rounded-2xl bg-[#1a1a1a]">
-                    <img
-                      src={member.image}
-                      alt={member.alt}
-                      width={member.width}
-                      height={member.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100"
-                    />
-                  </div>
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-primary/70">
-                      StackCraft Studios
-                    </p>
-                    <h3 className="mt-3 text-3xl font-medium text-primary">
-                      {member.name}
-                    </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-primary/80">
-                      Part of a two-friend studio focused on thoughtful web design
-                      and reliable development.
-                    </p>
-                  </div>
-                </article>
-              </TiltCard>
+          <div className="mt-8 flex flex-wrap gap-5 sm:gap-8">
+            {TEAM_MEMBERS.map((member, index) => (
+              <TeamPortraitPreview
+                key={member.name}
+                member={member}
+                index={index}
+                headingLevel="h3"
+              />
             ))}
           </div>
         </SectionReveal>
