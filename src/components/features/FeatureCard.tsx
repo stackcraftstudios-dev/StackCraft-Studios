@@ -48,7 +48,7 @@ export function FeatureCard({ data, index }: FeatureCardProps) {
           : {
               y: -6,
               scale: 1.01,
-              boxShadow: "0 24px 60px rgba(222, 219, 200, 0.08)",
+              boxShadow: "0 24px 60px rgba(255, 255, 255, 0.12)",
               transition: { duration: 0.25, ease: CARD_EASE },
             }
       }
@@ -61,7 +61,7 @@ export function FeatureCard({ data, index }: FeatureCardProps) {
         alt=""
         aria-hidden="true"
         decoding="async"
-        className="h-2.5 w-2.5 rounded sm:h-3 sm:w-3"
+        className="h-2.5 w-2.5 rounded grayscale sm:h-3 sm:w-3"
         loading="lazy"
       />
 

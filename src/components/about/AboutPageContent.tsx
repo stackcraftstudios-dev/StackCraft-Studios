@@ -67,7 +67,7 @@ export function AboutPageContent() {
 
       <section
         aria-labelledby="about-team-title"
-        className="border-y border-primary/10 bg-[#101010] px-4 py-20 sm:px-6 sm:py-28 md:px-8"
+        className="border-y border-white/10 bg-black px-4 py-20 sm:px-6 sm:py-28 md:px-8"
       >
         <SectionReveal className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-5 border-b border-primary/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
@@ -84,7 +84,7 @@ export function AboutPageContent() {
             </div>
             <p className="text-sm text-primary/80">Aakif + Hamza</p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-5 sm:gap-8">
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 sm:gap-6 lg:max-w-4xl lg:gap-10">
             {TEAM_MEMBERS.map((member, index) => (
               <TeamPortraitPreview
                 key={member.name}

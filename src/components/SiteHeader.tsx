@@ -8,7 +8,7 @@ export function SiteHeader() {
         <Link
           to="/"
           aria-label="StackCraft Studios home"
-          className="pointer-events-auto inline-flex min-h-11 items-center rounded-md text-sm font-bold uppercase tracking-[0.12em] text-primary"
+          className="pointer-events-auto inline-flex min-h-11 items-center rounded-full bg-black/70 px-3 text-sm font-bold uppercase tracking-[0.12em] text-primary backdrop-blur-sm"
         >
           StackCraft <span className="ml-1 font-normal text-primary/80">Studios</span>
         </Link>

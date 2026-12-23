@@ -17,7 +17,7 @@ body {
   margin: 0;
   padding: 0;
   background-color: #000000;
-  color: #e1e0cc;
+  color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -36,17 +36,17 @@ main:focus {
 }
 
 main:focus-visible {
-  outline: 2px solid #dedbc8;
+  outline: 2px solid #ffffff;
   outline-offset: -2px;
 }
 
 :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #dedbc8;
+  outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
 ::selection {
-  background: #dedbc8;
+  background: #ffffff;
   color: #000000;
 }
 
@@ -57,7 +57,7 @@ main:focus-visible {
   z-index: 100;
   transform: translateY(-200%);
   border-radius: 9999px;
-  background: #dedbc8;
+  background: #ffffff;
   padding: 0.75rem 1rem;
   color: #000000;
   font-size: 0.875rem;

@@ -39,7 +39,7 @@ export function HeroStudioPanel() {
                   height={member.height}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100"
+                  className="h-full w-full object-cover object-center grayscale transition-transform duration-500 hover:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100"
                 />
               </div>
               <p className="mt-2 text-center text-xs text-primary/80">

@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#DEDBC8",
+        primary: "#FFFFFF",
       },
       fontFamily: {
         serif: ['"Instrument Serif"', "serif"],

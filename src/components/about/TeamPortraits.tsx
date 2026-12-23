@@ -1,25 +1,54 @@
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { TEAM_MEMBERS } from "./data";
 import TeamPortraitPreview from "./TeamPortraitPreview";
 
 export function TeamPortraits() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const firstPortraitY = useTransform(scrollYProgress, [0, 1], [28, -28]);
+  const secondPortraitY = useTransform(scrollYProgress, [0, 1], [-16, 36]);
+
   return (
-    <div className="mt-10">
-      <div className="mb-6 flex items-end justify-between gap-4 border-b border-black/20 pb-4">
-        <h3 className="text-xl font-medium text-black sm:text-2xl">
-          Meet the studio
-        </h3>
-        <span className="text-xs uppercase tracking-[0.2em] text-black/60">
+    <div ref={ref} className="mt-14">
+      <div className="mb-8 flex flex-col gap-4 border-b border-white/20 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.24em] text-white/50">
+            The people
+          </p>
+          <h3 className="mt-2 text-2xl font-medium text-white sm:text-3xl">
+            Meet the studio
+          </h3>
+        </div>
+        <span className="text-xs uppercase tracking-[0.2em] text-white/60">
           Aakif + Hamza
         </span>
       </div>
-      <div className="flex flex-wrap gap-5 sm:gap-8">
+      <div className="grid gap-8 sm:grid-cols-2 sm:gap-6 lg:gap-10">
         {TEAM_MEMBERS.map((member, index) => (
-          <TeamPortraitPreview
+          <motion.div
             key={member.name}
-            member={member}
-            index={index}
-            tone="light"
-          />
+            style={
+              reduceMotion
+                ? undefined
+                : { y: index === 0 ? firstPortraitY : secondPortraitY }
+            }
+          >
+            <TeamPortraitPreview
+              member={member}
+              index={index}
+              tone="dark"
+            />
+          </motion.div>
         ))}
       </div>
     </div>
