@@ -30,7 +30,7 @@ export function VideoFeatureCard({ index }: VideoFeatureCardProps) {
         ref={videoRef}
         aria-hidden="true"
         tabIndex={-1}
-        className="absolute inset-0 h-full w-full object-cover grayscale will-change-transform"
+        className="absolute inset-0 h-full w-full object-cover will-change-transform"
         src={FEATURE_VIDEO}
         autoPlay={!reduceMotion}
         loop
@@ -53,7 +53,7 @@ export function VideoFeatureCard({ index }: VideoFeatureCardProps) {
         <h3
           id="feature-video-title"
           className="pointer-events-auto text-lg font-medium sm:text-xl"
-          style={{ color: "#FFFFFF" }}
+          style={{ color: "#E1E0CC" }}
         >
           <Link
             to="/services#business-websites"

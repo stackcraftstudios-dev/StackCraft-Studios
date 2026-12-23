@@ -18,25 +18,25 @@ export function AboutPageContent() {
       >
         <SectionReveal className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="text-xs uppercase tracking-[0.24em] text-primary/80">
+            <p className="text-xs uppercase tracking-[0.24em] text-white/80">
               The studio
             </p>
             <h2
               id="studio-story-title"
-              className="mt-5 max-w-3xl text-3xl font-medium leading-[1.05] text-primary sm:text-4xl md:text-5xl"
+              className="mt-5 max-w-3xl text-3xl font-medium leading-[1.05] text-white sm:text-4xl md:text-5xl"
             >
               A small studio with a{" "}
               <span className="font-serif italic">shared standard.</span>
             </h2>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-primary/80 sm:text-lg">
+            <p className="mt-7 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
               {ABOUT_BODY_TEXT}
             </p>
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-primary/80 sm:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
               {ABOUT_SECONDARY_TEXT}
             </p>
             <Link
               to="/approach"
-              className="group mt-8 inline-flex min-h-11 items-center gap-2 text-sm text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+              className="group mt-8 inline-flex min-h-11 items-center gap-2 text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
             >
               See how we work
               <ArrowUpRight
@@ -46,7 +46,7 @@ export function AboutPageContent() {
             </Link>
           </div>
           <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-primary p-6 text-black sm:p-8">
+            <div className="rounded-3xl bg-white p-6 text-black sm:p-8">
               <p className="text-xs uppercase tracking-[0.24em] text-black/60">
                 The short version
               </p>
@@ -70,19 +70,19 @@ export function AboutPageContent() {
         className="border-y border-white/10 bg-black px-4 py-20 sm:px-6 sm:py-28 md:px-8"
       >
         <SectionReveal className="mx-auto max-w-7xl">
-          <div className="flex flex-col gap-5 border-b border-primary/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-5 border-b border-white/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.24em] text-primary/80">
+              <p className="text-xs uppercase tracking-[0.24em] text-white/80">
                 The people
               </p>
               <h2
                 id="about-team-title"
-                className="mt-4 text-3xl font-medium text-primary sm:text-4xl"
+                className="mt-4 text-3xl font-medium text-white sm:text-4xl"
               >
                 Two friends. One studio.
               </h2>
             </div>
-            <p className="text-sm text-primary/80">Aakif + Hamza</p>
+            <p className="text-sm text-white/80">Aakif + Hamza</p>
           </div>
           <div className="mt-8 grid gap-8 sm:grid-cols-2 sm:gap-6 lg:max-w-4xl lg:gap-10">
             {TEAM_MEMBERS.map((member, index) => (
@@ -103,12 +103,12 @@ export function AboutPageContent() {
       >
         <SectionReveal className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <p className="text-xs uppercase tracking-[0.24em] text-primary/80">
+            <p className="text-xs uppercase tracking-[0.24em] text-white/80">
               How we think
             </p>
             <h2
               id="about-principles-title"
-              className="mt-5 text-3xl font-medium text-primary sm:text-4xl md:text-5xl"
+              className="mt-5 text-3xl font-medium text-white sm:text-4xl md:text-5xl"
             >
               Principles behind the work.
             </h2>
@@ -117,13 +117,13 @@ export function AboutPageContent() {
             {STORY_PRINCIPLES.map((principle) => (
               <li
                 key={principle.number}
-                className="border-t border-primary/20 pt-5"
+                className="border-t border-white/20 pt-5"
               >
-                <span className="text-xs text-primary/60">{principle.number}</span>
-                <h3 className="mt-6 text-xl font-medium text-primary">
+                <span className="text-xs text-white/60">{principle.number}</span>
+                <h3 className="mt-6 text-xl font-medium text-white">
                   {principle.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-primary/80">
+                <p className="mt-3 text-sm leading-relaxed text-white/80">
                   {principle.description}
                 </p>
               </li>

@@ -39,7 +39,7 @@ export function AnimatedParagraph() {
   return (
     <p
       ref={ref}
-      className="text-primary text-xs sm:text-sm md:text-base max-w-2xl mx-auto mt-10 sm:mt-12 text-center leading-relaxed"
+      className="text-white text-xs sm:text-sm md:text-base max-w-2xl mx-auto mt-10 sm:mt-12 text-center leading-relaxed"
     >
       <span className="sr-only">{ABOUT_BODY_TEXT}</span>
       <span aria-hidden="true">
