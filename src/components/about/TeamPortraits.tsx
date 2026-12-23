@@ -15,8 +15,8 @@ export function TeamPortraits() {
     target: ref,
     offset: ["start end", "end start"],
   });
-  const firstPortraitY = useTransform(scrollYProgress, [0, 1], [28, -28]);
-  const secondPortraitY = useTransform(scrollYProgress, [0, 1], [-16, 36]);
+  const firstPortraitY = useTransform(scrollYProgress, [0, 1], [16, -16]);
+  const secondPortraitY = useTransform(scrollYProgress, [0, 1], [-8, 24]);
 
   return (
     <div ref={ref} className="mt-14">
