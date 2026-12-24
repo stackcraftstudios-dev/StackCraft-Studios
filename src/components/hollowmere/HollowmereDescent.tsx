@@ -169,7 +169,7 @@ function HeroCopy() {
       <div className="hm-hero-title-wrap">
         <p className="hm-hero-kicker">{STUDIO_NAME}</p>
         <h1 id="hero-title" aria-label="StackCraft">
-          <span aria-hidden="true">
+          <span>
             {letters.map((letter, index) => (
               <span
                 className="hm-letter"
