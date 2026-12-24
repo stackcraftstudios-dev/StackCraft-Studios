@@ -79,15 +79,19 @@ export function PageHero({
       <div
         className={`hm-internal-hero__inner ${aside ? "" : "hm-internal-hero__inner--wide"}`}
       >
-        <div className="hm-internal-hero__copy">
+        <div className="hm-page-heading">
           <p className="hm-kicker">{eyebrow}</p>
           <h1 id="page-title" className="hm-page-title">
             {title}
           </h1>
-          <p className="hm-page-description">{description}</p>
-          {children ? <div className="hm-page-actions">{children}</div> : null}
         </div>
-        {aside ? <aside className="hm-page-aside">{aside}</aside> : null}
+        <div className="hm-page-bottom">
+          <div className="hm-internal-hero__copy">
+            <p className="hm-page-description">{description}</p>
+            {children ? <div className="hm-page-actions">{children}</div> : null}
+          </div>
+          {aside ? <aside className="hm-page-aside">{aside}</aside> : null}
+        </div>
       </div>
       <span className="hm-page-index" aria-hidden="true">
         {eyebrow} / StackCraft Studios

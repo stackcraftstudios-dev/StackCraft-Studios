@@ -1,7 +1,7 @@
 /*
  * The internal routes use the same night world as the Hollowmere descent.
- * Keep these styles semantic: the old black/white card system should not leak
- * into the StackCraft routes through utility classes.
+ * internal-page-home.css adds the shared homepage editorial rhythm while
+ * these semantic styles preserve the routes' content and interactions.
  */
 .hm-internal-page,
 .hm-footer {

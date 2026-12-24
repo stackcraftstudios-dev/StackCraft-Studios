@@ -6,6 +6,7 @@ import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import InternalPage from "./components/InternalPage";
 import "./components/hollowmere/internal-pages.css";
+import "./components/hollowmere/internal-page-home.css";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import WorkPage from "./pages/WorkPage";
