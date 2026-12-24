@@ -1,0 +1,239 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("/fonts/oswald-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+:root {
+  --night: #110a2a;
+  --ink: #f4f0ff;
+  --soft: rgba(232, 226, 255, 0.78);
+  --ember: #ff9a3c;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: dark;
+}
+
+* {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html,
+body,
+#root {
+  background: var(--night);
+  color: var(--ink);
+}
+
+body {
+  min-width: 320px;
+}
+
+main,
+.bg-black {
+  background-color: var(--night);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--night);
+}
+
+.hm-site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  pointer-events: none;
+  animation: hm-nav-enter 900ms var(--ease) 500ms both;
+}
+
+.hm-nav-bar {
+  display: flex;
+  height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 2.2vw;
+  background: linear-gradient(rgba(17, 10, 42, 0.55), transparent);
+}
+
+.hm-brand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  pointer-events: auto;
+}
+
+.hm-brand > span > span {
+  color: rgba(244, 240, 255, 0.68);
+  font-weight: 400;
+}
+
+.hm-brand-mark {
+  width: 26px;
+  height: 24px;
+  flex: none;
+}
+
+.hm-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  pointer-events: auto;
+}
+
+.hm-desktop-nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 38px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-desktop-nav a,
+.hm-nav-contact,
+.hm-menu-button {
+  color: rgba(244, 240, 255, 0.82);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 300ms, background-color 300ms, border-color 300ms;
+}
+
+.hm-desktop-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.hm-desktop-nav a:hover,
+.hm-desktop-nav a[aria-current="page"],
+.hm-nav-contact:hover {
+  color: #fff;
+}
+
+.hm-nav-contact {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid rgba(244, 240, 255, 0.6);
+  border-radius: 2px;
+}
+
+.hm-nav-contact:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--night);
+}
+
+.hm-menu-button {
+  display: none;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgba(244, 240, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(17, 10, 42, 0.75);
+  cursor: pointer;
+}
+
+.hm-menu-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hm-mobile-nav {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  display: grid;
+  width: 220px;
+  padding: 10px;
+  border: 1px solid rgba(244, 240, 255, 0.18);
+  border-radius: 4px;
+  background: rgba(17, 10, 42, 0.96);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+.hm-mobile-nav a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--soft);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.hm-mobile-nav a:hover,
+.hm-mobile-nav a[aria-current="page"] {
+  color: #fff;
+  background: rgba(244, 240, 255, 0.08);
+}
+
+@keyframes hm-nav-enter {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+  .hm-nav-bar {
+    height: 56px;
+    padding: 0 20px;
+  }
+
+  .hm-brand {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .hm-brand-mark {
+    width: 23px;
+    height: 22px;
+  }
+
+  .hm-desktop-nav,
+  .hm-nav-contact {
+    display: none;
+  }
+
+  .hm-menu-button {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-site-header {
+    animation: none;
+  }
+}

@@ -1,16 +1,14 @@
-import Hero from "../components/Hero";
-import About from "../components/About";
+import HollowmereDescent from "../components/hollowmere/HollowmereDescent";
 import Features from "../components/Features";
-import HomeDetails from "../components/HomeDetails";
 import HomeProcess from "../components/HomeProcess";
+import HomeDetails from "../components/HomeDetails";
 import HomeFaq from "../components/HomeFaq";
 import CallToAction from "../components/CallToAction";
 
 export function HomePage() {
   return (
     <>
-      <Hero />
-      <About />
+      <HollowmereDescent />
       <Features />
       <HomeProcess />
       <HomeDetails />
