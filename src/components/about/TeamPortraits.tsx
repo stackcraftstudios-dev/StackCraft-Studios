@@ -6,6 +6,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { TEAM_MEMBERS } from "./data";
+import { STUDIO_TEAM_SIZE } from "../../constants";
 import TeamPortraitPreview from "./TeamPortraitPreview";
 
 export function TeamPortraits() {
@@ -23,14 +24,14 @@ export function TeamPortraits() {
       <div className="mb-8 flex flex-col gap-4 border-b border-white/20 pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[10px] uppercase tracking-[0.24em] text-white/50">
-            The people
+            The co-founders
           </p>
           <h3 className="mt-2 text-2xl font-medium text-white sm:text-3xl">
-            Meet the studio
+            Meet the leadership
           </h3>
         </div>
         <span className="text-xs uppercase tracking-[0.2em] text-white/60">
-          Aakif + Hamza
+          {STUDIO_TEAM_SIZE}-member team
         </span>
       </div>
       <div className="grid gap-8 sm:grid-cols-2 sm:gap-6 lg:gap-10">

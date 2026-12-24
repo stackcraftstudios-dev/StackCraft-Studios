@@ -76,7 +76,7 @@ export function TeamPortraitPreview({
           </span>
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
             <p className="text-[10px] uppercase tracking-[0.22em] text-white/70">
-              StackCraft Studios
+              {member.role}
             </p>
             <Heading className="mt-1 text-2xl font-medium text-white sm:text-3xl">
               {member.name}

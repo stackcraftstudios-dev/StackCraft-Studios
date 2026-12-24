@@ -13,17 +13,18 @@ import ValuesPage from "./pages/ValuesPage";
 import FaqPage from "./pages/FaqPage";
 import ContactPage from "./pages/ContactPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import { STUDIO_CO_FOUNDERS, STUDIO_TEAM_SIZE } from "./constants";
 
 const PAGE_META: Record<string, { title: string; description: string }> = {
   "/": {
     title: "StackCraft Studios — Web Design & Development",
     description:
-      "StackCraft Studios is a two-friend studio of professional web developers and designers with 5+ years of experience building websites for businesses.",
+      `StackCraft Studios is a ${STUDIO_TEAM_SIZE}-member team led by co-founders ${STUDIO_CO_FOUNDERS}, with 5+ years of experience building websites for businesses.`,
   },
   "/about": {
     title: "About — StackCraft Studios",
     description:
-      "Meet Aakif and Hamza, the two friends behind StackCraft Studios. Discover their studio story, web design and development experience, and shared principles.",
+      `Meet ${STUDIO_CO_FOUNDERS}, the co-founders leading a ${STUDIO_TEAM_SIZE}-member StackCraft Studios team. Discover our story, web design and development experience, and shared principles.`,
   },
   "/work": {
     title: "Work & Capabilities — StackCraft Studios",
@@ -53,7 +54,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   "/contact": {
     title: "Contact — StackCraft Studios",
     description:
-      "Contact Aakif and Hamza at StackCraft Studios about a business website, design project, or website improvement.",
+      `Contact ${STUDIO_CO_FOUNDERS} at StackCraft Studios about a business website, design project, or website improvement.`,
   },
 };
 

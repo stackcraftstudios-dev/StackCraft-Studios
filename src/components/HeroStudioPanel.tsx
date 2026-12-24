@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import TiltCard from "./TiltCard";
 import { TEAM_MEMBERS } from "./about/data";
+import { STUDIO_TEAM_SIZE } from "../constants";
 
 export function HeroStudioPanel() {
   const reduceMotion = useReducedMotion();
@@ -21,9 +22,9 @@ export function HeroStudioPanel() {
             Studio snapshot
           </p>
           <div className="text-right">
-            <p className="text-2xl font-medium leading-none">5+</p>
+            <p className="text-2xl font-medium leading-none">{STUDIO_TEAM_SIZE}</p>
             <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-primary/60">
-              years
+              members
             </p>
           </div>
         </div>
@@ -50,9 +51,9 @@ export function HeroStudioPanel() {
         </div>
 
         <div className="mt-5 border-t border-primary/15 pt-4">
-          <p className="text-sm font-medium">Design + Development</p>
+          <p className="text-sm font-medium">Aakif + Hamza · Co-founders</p>
           <p className="mt-1 text-xs leading-relaxed text-primary/70">
-            Two friends. One shared standard.
+            Two founders. One bold team.
           </p>
         </div>
 

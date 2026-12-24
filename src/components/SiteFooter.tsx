@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
-import { CONTACT_EMAIL, CONTACT_HREF, STUDIO_NAME } from "../constants";
+import {
+  CONTACT_EMAIL,
+  CONTACT_HREF,
+  STUDIO_CO_FOUNDERS,
+  STUDIO_NAME,
+  STUDIO_TEAM_SIZE,
+} from "../constants";
 
 const FOOTER_LINKS = [
   { label: "About", to: "/about" },
@@ -23,8 +29,9 @@ export function SiteFooter() {
             {STUDIO_NAME}
           </Link>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-primary/80">
-            Aakif and Hamza are professional web developers and designers with
-            5+ years of experience building websites for businesses.
+            {STUDIO_CO_FOUNDERS} are co-founders leading a {STUDIO_TEAM_SIZE}-member
+            team of designers and developers, with 5+ years of experience
+            building websites for businesses.
           </p>
         </div>
         <nav aria-label="Footer navigation">

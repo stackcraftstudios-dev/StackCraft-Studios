@@ -1,16 +1,33 @@
 import type { TextSegment } from "../WordsPullUpMultiStyle";
+import { STUDIO_CO_FOUNDERS, STUDIO_TEAM_SIZE } from "../../constants";
 
 export const ABOUT_HEADING_SEGMENTS: TextSegment[] = [
-  { text: "Two friends.", className: "font-normal" },
-  { text: "One shared standard:", className: "font-serif italic" },
-  { text: "design and code that work.", className: "font-normal" },
+  { text: "Two co-founders.", className: "font-normal" },
+  { text: "Twenty-seven minds.", className: "font-serif italic" },
+  { text: "One bold direction.", className: "font-normal" },
 ];
 
-export const ABOUT_BODY_TEXT =
-  "StackCraft Studios is a two-friend studio built by Aakif and Hamza. With 5+ years of experience as professional web developers and designers, we bring design and development together to create clear, responsive websites for businesses.";
+export const ABOUT_BODY_TEXT = `${STUDIO_CO_FOUNDERS} are the co-founders of StackCraft Studios, leading a ${STUDIO_TEAM_SIZE}-member team of designers and developers. With 5+ years of professional experience, we turn ambitious ideas into clear, responsive websites for businesses.`;
 
-export const ABOUT_SECONDARY_TEXT =
-  "We care about the details that make a website useful: a clear visual direction, thoughtful interactions, reliable code, and an experience that works across screens.";
+export const ABOUT_SECONDARY_TEXT = `Our story is bigger than two portraits: it is a team of ${STUDIO_TEAM_SIZE} people bringing different strengths, big ideas, and one shared standard to every project.`;
+
+export const FOUNDER_STORY = [
+  {
+    number: "01",
+    title: "The spark",
+    body: `${STUDIO_CO_FOUNDERS} brought a shared conviction to StackCraft Studios: design and development should move as one.`,
+  },
+  {
+    number: "02",
+    title: "The team",
+    body: `Today, ${STUDIO_TEAM_SIZE} team members stand behind that vision. Every project has the benefit of a wider team, different perspectives, and one shared standard.`,
+  },
+  {
+    number: "03",
+    title: "The next chapter",
+    body: "We are building for businesses that want more than a beautiful page. They want momentum, purpose, and a digital experience ready for what comes next.",
+  },
+];
 
 export const STORY_PRINCIPLES = [
   {
@@ -33,15 +50,17 @@ export const STORY_PRINCIPLES = [
 export const TEAM_MEMBERS = [
   {
     name: "Hamza",
+    role: "Co-founder",
     image: "/images/hamza.jpeg",
-    alt: "Portrait of Hamza from StackCraft Studios",
+    alt: "Co-founder Hamza of StackCraft Studios",
     width: 812,
     height: 1015,
   },
   {
     name: "Aakif",
+    role: "Co-founder",
     image: "/images/aakif.jpg",
-    alt: "Portrait of Aakif from StackCraft Studios",
+    alt: "Co-founder Aakif of StackCraft Studios",
     width: 1600,
     height: 1600,
   },

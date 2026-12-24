@@ -11,7 +11,7 @@ import WordsPullUp from "./WordsPullUp";
 import AmbientGlow from "./AmbientGlow";
 import VideoControl from "./VideoControl";
 import HeroStudioPanel from "./HeroStudioPanel";
-import { STUDIO_NAME } from "../constants";
+import { STUDIO_NAME, STUDIO_TEAM_SIZE } from "../constants";
 
 const HERO_VIDEO =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4";
@@ -128,9 +128,9 @@ export function Hero() {
                 className="text-xs text-primary/80 sm:text-sm md:text-base md:text-right"
                 style={{ lineHeight: 1.2 }}
               >
-                {STUDIO_NAME} is a two-friend studio of professional web
-                developers and designers with 5+ years of experience. We build
-                fast, beautiful websites that help businesses grow.
+                {STUDIO_NAME} is a {STUDIO_TEAM_SIZE}-member team led by
+                co-founders Aakif and Hamza, with 5+ years of experience
+                building websites that help businesses grow.
               </motion.p>
 
               <motion.div
