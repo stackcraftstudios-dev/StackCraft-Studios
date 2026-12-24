@@ -167,7 +167,10 @@ function HeroCopy() {
   return (
     <div className="hm-hero-copy">
       <div className="hm-hero-title-wrap">
-        <p className="hm-hero-kicker">{STUDIO_NAME}</p>
+        <div className="hm-hero-kicker-row">
+          <p className="hm-hero-kicker">{STUDIO_NAME}</p>
+          <span className="hm-hero-code" aria-hidden="true">{"<dev />"}</span>
+        </div>
         <h1 id="hero-title" aria-label="StackCraft">
           <span>
             {letters.map((letter, index) => (
@@ -176,7 +179,11 @@ function HeroCopy() {
                 key={`${letter}-${index}`}
                 style={{ animationDelay: `${250 + index * 70}ms` }}
               >
-                {letter}
+                <span
+                  className={`hm-letter-inner ${index >= letters.length - 5 ? "hm-letter-inner--accent" : ""}`}
+                >
+                  {letter}
+                </span>
               </span>
             ))}
           </span>

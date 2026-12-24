@@ -1,23 +1,33 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import TiltCard from "../TiltCard";
 import { CARD_EASE, cardEntranceVariants } from "../../animation/cards";
 import type { TextCardData } from "./data";
 import { STUDIO_NAME } from "../../constants";
+import "./feature-card.css";
+
+const CUBE_FACES = [
+  { name: "front", label: "</>" },
+  { name: "back", label: "{ }" },
+  { name: "right", label: "=>" },
+  { name: "left", label: "#" },
+  { name: "top", label: "UI" },
+  { name: "bottom", label: "JS" },
+] as const;
 
 function LearnMore({ title, slug }: { title: string; slug: string }) {
   return (
     <Link
       to={`/services#${slug}`}
       aria-label={`Learn more about ${title} with ${STUDIO_NAME}`}
-      className="group mt-5 inline-flex min-h-11 items-center gap-1.5 text-xs text-primary sm:text-sm"
+      className="feature-card__link group/link"
     >
-      Learn more
-      <ArrowRight
+      Explore this service
+      <ArrowUpRight
         aria-hidden="true"
-        className="h-3.5 w-3.5 -rotate-45 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+        className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none"
       />
     </Link>
   );
@@ -35,64 +45,54 @@ export function FeatureCard({ data, index }: FeatureCardProps) {
   const titleId = `feature-title-${data.number}`;
 
   return (
-    <TiltCard className="h-full">
+    <TiltCard className="feature-card-tilt">
       <motion.article
         ref={ref}
-      variants={cardEntranceVariants}
-      initial={reduceMotion ? "visible" : "hidden"}
-      animate={reduceMotion || inView ? "visible" : "hidden"}
-      custom={index}
-      whileHover={
-        reduceMotion
-          ? undefined
-          : {
-              y: -6,
-              scale: 1.01,
-              boxShadow: "0 24px 60px rgba(222, 219, 200, 0.08)",
-              transition: { duration: 0.25, ease: CARD_EASE },
-            }
-      }
-      whileTap={reduceMotion ? undefined : { scale: 0.99 }}
-      aria-labelledby={titleId}
-      className="group flex flex-col rounded-2xl border border-transparent bg-[#212121] p-5 hover:border-primary/20 sm:p-6 lg:h-[480px]"
-    >
-      <img
-        src={data.icon}
-        alt=""
-        aria-hidden="true"
-        decoding="async"
-        className="h-2.5 w-2.5 rounded sm:h-3 sm:w-3"
-        loading="lazy"
-      />
-
-      <div className="mt-auto">
-        <span className="mb-1 block text-xs text-primary/80 sm:text-sm">
-          {data.number}
-        </span>
-        <h3
-          id={titleId}
-          className="mb-4 text-lg font-medium text-primary sm:text-xl md:text-2xl"
-        >
-          {data.title}
-        </h3>
-
-        <ul className="space-y-2.5">
-          {data.items.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-2 text-xs text-primary/80 sm:text-sm"
-            >
-              <Check
-                aria-hidden="true"
-                className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-
-        <LearnMore title={data.title} slug={data.slug} />
-      </div>
+        variants={cardEntranceVariants}
+        initial={reduceMotion ? "visible" : "hidden"}
+        animate={reduceMotion || inView ? "visible" : "hidden"}
+        custom={index}
+        whileHover={
+          reduceMotion
+            ? undefined
+            : {
+                y: -4,
+                boxShadow: "0 24px 60px rgba(140, 205, 255, 0.1)",
+                transition: { duration: 0.25, ease: CARD_EASE },
+              }
+        }
+        whileTap={reduceMotion ? undefined : { scale: 0.99 }}
+        aria-labelledby={titleId}
+        className="feature-card group"
+      >
+        <div className="feature-card__inner">
+          <div className="feature-card__visual" aria-hidden="true">
+            <div className="feature-card__cube">
+              {CUBE_FACES.map((face) => (
+                <span
+                  key={face.name}
+                  className={`feature-card__cube-face feature-card__cube-face--${face.name}`}
+                >
+                  {face.label}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="feature-card__content">
+            <span className="feature-card__index">{data.number}</span>
+            <h3 id={titleId}>{data.title}</h3>
+            <p className="feature-card__description">{data.description}</p>
+            <ul className="feature-card__list">
+              {data.items.map((item) => (
+                <li key={item}>
+                  <Check aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <LearnMore title={data.title} slug={data.slug} />
+          </div>
+        </div>
       </motion.article>
     </TiltCard>
   );

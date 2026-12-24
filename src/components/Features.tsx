@@ -1,6 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
 import SectionReveal from "./SectionReveal";
+import FeatureCard from "./features/FeatureCard";
 import VideoFeatureCard from "./features/VideoFeatureCard";
 import { TEXT_CARDS } from "./features/data";
 
@@ -33,37 +32,9 @@ export function Features() {
           <div className="lg:col-span-5">
             <VideoFeatureCard index={0} />
           </div>
-          <div className="lg:col-span-7">
-            {TEXT_CARDS.map((card) => (
-              <article
-                key={card.slug}
-                className="grid gap-4 border-t border-primary/15 py-7 last:border-b sm:grid-cols-[auto_1fr] sm:gap-5"
-              >
-                <span className="text-sm text-primary/70">{card.number}</span>
-                <div>
-                  <h3 className="text-2xl font-medium leading-tight text-primary sm:text-3xl">
-                    {card.title}
-                  </h3>
-                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-primary/80 sm:text-base">
-                    {card.description}
-                  </p>
-                  <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs leading-relaxed text-primary/70">
-                    {card.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <Link
-                    to={`/services#${card.slug}`}
-                    className="group mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
-                  >
-                    Explore this service
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:-translate-y-0"
-                    />
-                  </Link>
-                </div>
-              </article>
+          <div className="grid gap-4 lg:col-span-7">
+            {TEXT_CARDS.map((card, index) => (
+              <FeatureCard key={card.slug} data={card} index={index} />
             ))}
           </div>
         </div>

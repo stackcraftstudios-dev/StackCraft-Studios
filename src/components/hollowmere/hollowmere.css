@@ -352,6 +352,13 @@
   transform: translateX(-50%);
 }
 
+.hm-hero-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
 .hm-hero-kicker {
   margin: 0 0 12px;
   color: rgba(244, 240, 255, 0.82);
@@ -359,6 +366,23 @@
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
+}
+
+.hm-hero-code {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 8px;
+  border: 1px solid rgba(140, 205, 255, 0.35);
+  border-radius: 3px;
+  background: rgba(17, 10, 42, 0.36);
+  color: #bfeaff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  box-shadow: 0 0 18px rgba(140, 205, 255, 0.08);
 }
 
 #hero-title {
@@ -373,8 +397,10 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: calc(var(--ls) + var(--lsx));
-  text-shadow: 0 0 40px rgba(120, 90, 255, 0.45);
+  text-shadow: 0 2px 0 rgba(17, 10, 42, 0.7), 0 0 40px rgba(120, 90, 255, 0.45);
   white-space: nowrap;
+  perspective: 900px;
+  pointer-events: auto;
 }
 
 #hero-title > span {
@@ -384,10 +410,33 @@
 .hm-letter {
   display: inline-block;
   transform: translateY(110%);
+  transform-style: preserve-3d;
   animation: hm-letter-rise 1200ms var(--ease) forwards;
 }
 
+.hm-letter-inner {
+  display: inline-block;
+  color: var(--ink);
+  transform-style: preserve-3d;
+  transition: color 220ms, text-shadow 220ms, transform 220ms var(--ease);
+}
+
+.hm-letter-inner--accent {
+  color: #ffd0a3;
+  text-shadow: 0 0 22px rgba(255, 154, 60, 0.28);
+}
+
+.hm-letter-inner:hover {
+  color: #fff;
+  text-shadow:
+    -2px 0 rgba(140, 205, 255, 0.8),
+    2px 0 rgba(255, 154, 60, 0.75),
+    0 0 28px rgba(190, 150, 255, 0.65);
+  transform: translate3d(0, -4px, 24px) rotateX(10deg) rotateY(-8deg);
+}
+
 .hm-hero-subtitle {
+  --hm-subtitle-spacing: 0.62em;
   position: absolute;
   top: 42%;
   left: 50%;
@@ -396,7 +445,7 @@
   font-family: "Oswald", sans-serif;
   font-size: clamp(12px, 1.18vw, 22px);
   font-weight: 500;
-  letter-spacing: 0.62em;
+  letter-spacing: var(--hm-subtitle-spacing);
   line-height: 1;
   white-space: nowrap;
   transform: translateX(-50%);
@@ -567,8 +616,27 @@
     transform: none;
   }
 
+  .hm-hero-copy {
+    z-index: 20;
+  }
+
   .hm-hero-title-wrap {
     top: 11%;
+  }
+
+  .hm-hero-kicker-row {
+    gap: 8px;
+  }
+
+  .hm-hero-kicker {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+  }
+
+  .hm-hero-code {
+    min-height: 20px;
+    padding: 0 6px;
+    font-size: 8px;
   }
 
   #hero-title {
@@ -577,9 +645,10 @@
   }
 
   .hm-hero-subtitle {
+    --hm-subtitle-spacing: 0.28em;
     top: 41.5%;
-    font-size: 11px;
-    letter-spacing: 0.42em;
+    font-size: clamp(8px, 2.8vw, 11px);
+    letter-spacing: var(--hm-subtitle-spacing);
     animation-name: hm-subtitle-open-mobile;
   }
 
@@ -589,10 +658,22 @@
     left: 20px;
     width: auto;
     max-width: 430px;
+    padding: 14px 16px;
+    border: 1px solid rgba(244, 240, 255, 0.12);
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(17, 10, 42, 0.96), rgba(17, 10, 42, 0.88));
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(8px);
   }
 
   .hm-hero-description > p {
+    color: var(--ink);
     font-size: 13px;
+    text-shadow: 0 2px 8px rgba(17, 10, 42, 0.95), 0 0 18px rgba(17, 10, 42, 0.9);
+  }
+
+  .hm-hero-description .hm-text-link {
+    color: var(--ink);
   }
 
   .hm-scroll-cue {
@@ -611,9 +692,16 @@
     transform: translateX(-50%) translateY(14px);
   }
   to {
-    letter-spacing: 0.42em;
+    letter-spacing: var(--hm-subtitle-spacing);
     clip-path: inset(0);
     transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .hm-hero-subtitle {
+    --hm-subtitle-spacing: 0.2em;
+    font-size: clamp(9px, 2.8vw, 11px);
   }
 }
 
@@ -629,9 +717,14 @@
   }
 
   .hm-letter,
+  .hm-letter-inner,
   .hm-reveal-inner {
     transform: none !important;
     transition: none !important;
+  }
+
+  .hm-letter-inner:hover {
+    transform: none !important;
   }
 
   .hm-rule {
