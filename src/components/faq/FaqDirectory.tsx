@@ -9,46 +9,30 @@ export function FaqDirectory() {
   return (
     <section
       aria-labelledby="faq-directory-title"
-      className="bg-black px-4 py-20 sm:px-6 sm:py-28 md:px-8"
+      className="hm-section"
     >
-      <SectionReveal className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <p className="text-xs uppercase tracking-[0.24em] text-primary/80">
-            FAQ / 01
-          </p>
-          <h2
-            id="faq-directory-title"
-            className="mt-5 text-3xl font-medium leading-tight text-primary sm:text-4xl"
-          >
+      <SectionReveal className="hm-section-inner hm-faq-layout">
+        <div className="hm-faq-intro">
+          <p className="hm-kicker">FAQ / 01</p>
+          <h2 id="faq-directory-title" className="hm-display hm-display--small">
             A little clarity before we begin.
           </h2>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-primary/80 sm:text-base">
+          <p className="hm-body">
             Practical answers about working with StackCraft Studios, from
             existing brands to website improvements and content.
           </p>
-          <div className="mt-8 rounded-3xl bg-primary p-6 text-black">
-            <p className="text-xs uppercase tracking-[0.2em] text-black/60">
-              Still curious?
-            </p>
-            <a
-              href={CONTACT_HREF}
-              className="mt-4 inline-flex min-h-11 max-w-full items-center break-all text-sm font-medium underline decoration-black/30 underline-offset-4 hover:decoration-black"
-            >
+          <div className="hm-panel hm-contact-card">
+            <p className="hm-kicker">Still curious?</p>
+            <a href={CONTACT_HREF} className="hm-email-link">
               {CONTACT_EMAIL}
             </a>
           </div>
         </div>
-        <div className="lg:col-span-8">
+        <div>
           <FaqAccordion items={FAQS} numbered />
-          <Link
-            to="/services"
-            className="group mt-7 inline-flex min-h-11 items-center gap-2 text-sm text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
-          >
+          <Link to="/services" className="hm-link">
             Explore services
-            <ArrowUpRight
-              aria-hidden="true"
-              className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:-translate-y-0"
-            />
+            <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>
       </SectionReveal>

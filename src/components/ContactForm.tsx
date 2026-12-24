@@ -2,8 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { CONTACT_EMAIL } from "../constants";
 
-const inputClassName =
-  "mt-2 min-h-12 w-full rounded-xl border border-primary/20 bg-black/40 px-4 py-3 text-sm text-primary placeholder:text-primary/70 focus:border-primary";
+const inputClassName = "hm-input";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "draft">("idle");
@@ -56,10 +55,10 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       aria-label="Project inquiry form"
       aria-describedby="contact-form-note"
-      className="rounded-3xl border border-primary/15 bg-[#101010] p-6 sm:p-8"
+      className="hm-form"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="text-sm font-medium text-primary">
+      <div className="hm-form-grid">
+        <label className="hm-field">
           Your name <span aria-hidden="true">*</span>
           <input
             className={inputClassName}
@@ -70,7 +69,7 @@ export function ContactForm() {
             required
           />
         </label>
-        <label className="text-sm font-medium text-primary">
+        <label className="hm-field">
           Email address <span aria-hidden="true">*</span>
           <input
             className={inputClassName}
@@ -82,8 +81,8 @@ export function ContactForm() {
             required
           />
         </label>
-        <label className="text-sm font-medium text-primary">
-          Business name <span className="font-normal text-primary/80">(optional)</span>
+        <label className="hm-field">
+          Business name <span className="hm-field-optional">(optional)</span>
           <input
             className={inputClassName}
             type="text"
@@ -92,8 +91,8 @@ export function ContactForm() {
             placeholder="Your business"
           />
         </label>
-        <label className="text-sm font-medium text-primary">
-          Service <span className="font-normal text-primary/80">(optional)</span>
+        <label className="hm-field">
+          Service <span className="hm-field-optional">(optional)</span>
           <select className={inputClassName} name="service" defaultValue="">
             <option value="">Select a service</option>
             <option value="Business website">Business website</option>
@@ -102,48 +101,37 @@ export function ContactForm() {
             <option value="Something else">Something else</option>
           </select>
         </label>
-      </div>
-      <label className="mt-5 block text-sm font-medium text-primary">
-        Tell us about your project <span aria-hidden="true">*</span>
-        <textarea
-          className={`${inputClassName} min-h-36 resize-y`}
-          name="message"
-          rows={5}
-          placeholder="What does your business do, and what would you like the website to achieve?"
-          required
-        />
-      </label>
-      <div className="mt-6 flex flex-wrap items-center gap-4">
-        <button
-          type="submit"
-          className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary py-3 pl-5 pr-4 text-sm font-medium text-black"
-        >
-          Create email draft
-          <ArrowUpRight
-            aria-hidden="true"
-            className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:-translate-y-0"
+        <label className="hm-field hm-field--full">
+          Tell us about your project <span aria-hidden="true">*</span>
+          <textarea
+            className={inputClassName}
+            name="message"
+            rows={5}
+            placeholder="What does your business do, and what would you like the website to achieve?"
+            required
           />
-        </button>
-        <span className="text-xs text-primary/80">Required fields are marked *</span>
+        </label>
       </div>
-      <p
-        id="contact-form-note"
-        className="mt-5 text-xs leading-relaxed text-primary/80"
-      >
+      <div className="hm-form-actions">
+        <button type="submit" className="hm-btn">
+          Create email draft
+          <ArrowUpRight aria-hidden="true" />
+        </button>
+        <span className="hm-form-note">Required fields are marked *</span>
+      </div>
+      <p id="contact-form-note" className="hm-form-note">
         This opens your email app with a pre-filled draft. Nothing is sent
         automatically—review the message and press send in your email app.
       </p>
-      <div aria-live="polite" className="mt-3 text-xs leading-relaxed">
+      <div aria-live="polite" className="hm-form-status">
         {status === "draft" ? (
-          <p className="text-primary">
+          <p>
             Your email draft should be open now. If it didn’t open, use the email
             link on this page.
           </p>
         ) : null}
         {error ? (
-          <p role="alert" className="text-primary">
-            {error}
-          </p>
+          <p role="alert">{error}</p>
         ) : null}
       </div>
     </form>

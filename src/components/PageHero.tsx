@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
-import AmbientGlow from "./AmbientGlow";
-import WordsPullUp from "./WordsPullUp";
+import type { CSSProperties, ReactNode } from "react";
+import { HOLLOWMERE_ASSETS } from "../data/hollowmere";
+import { FallCanvas, ParticleCanvas } from "./hollowmere/CanvasEffects";
 
 export type PageHeroVariant =
   | "default"
@@ -9,6 +9,8 @@ export type PageHeroVariant =
   | "split"
   | "manifesto";
 
+type SceneName = "hero" | "story" | "rites" | "night" | "finale";
+
 interface PageHeroProps {
   eyebrow: string;
   title: string;
@@ -16,8 +18,26 @@ interface PageHeroProps {
   children?: ReactNode;
   aside?: ReactNode;
   variant?: PageHeroVariant;
+  /** Kept for compatibility with existing route call sites. */
   tone?: "dark" | "light";
+  scene?: SceneName;
 }
+
+const SCENE_BY_VARIANT: Record<PageHeroVariant, SceneName> = {
+  default: "hero",
+  editorial: "story",
+  bold: "night",
+  split: "rites",
+  manifesto: "finale",
+};
+
+const PAGE_PARTICLE_BOX = { x: 0, y: 0, w: 100, h: 100 };
+const PAGE_FALL_STYLE: CSSProperties = {
+  left: "74%",
+  top: "0",
+  width: "7%",
+  height: "100%",
+};
 
 export function PageHero({
   eyebrow,
@@ -26,72 +46,52 @@ export function PageHero({
   children,
   aside,
   variant = "default",
-  tone = "dark",
+  scene,
 }: PageHeroProps) {
-  const isLight = tone === "light";
-  const isSplit = variant === "editorial" || variant === "split";
-  const isCentered = variant === "manifesto";
-  const isBold = variant === "bold" || variant === "manifesto";
-  const background = isLight
-    ? "bg-primary text-black"
-    : variant === "editorial" || variant === "split"
-      ? "bg-[#101010] text-primary"
-      : "bg-black text-primary";
-  const mutedText = isLight ? "text-black/70" : "text-primary/80";
-  const titleClass = isCentered
-    ? "mx-auto max-w-5xl justify-center text-5xl font-medium leading-[0.95] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-8xl"
-    : isBold
-      ? "max-w-6xl text-5xl font-medium leading-[0.95] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-8xl"
-      : "max-w-5xl text-5xl font-medium leading-[0.95] tracking-[-0.045em] sm:text-6xl md:text-7xl";
+  const image = HOLLOWMERE_ASSETS[scene ?? SCENE_BY_VARIANT[variant]];
+  const artStyle = {
+    "--page-image": `url('${image}')`,
+  } as CSSProperties;
 
   return (
     <section
       aria-labelledby="page-title"
-      className={`relative overflow-hidden border-b px-4 pb-16 pt-32 sm:px-6 sm:pb-20 sm:pt-36 md:px-8 md:pb-24 md:pt-40 ${background} ${
-        isLight ? "border-black/10" : "border-primary/10"
-      }`}
+      className={`hm-internal-hero hm-internal-hero--${variant}`}
+      style={artStyle}
     >
-      {!isLight ? (
-        <AmbientGlow className="-right-24 top-16 h-80 w-80" delay={2} />
-      ) : null}
-      <div
-        aria-hidden="true"
-        className={`bg-noise pointer-events-none absolute inset-0 ${
-          isLight ? "opacity-[0.08]" : "opacity-[0.12]"
-        }`}
-      />
-      <div
-        className={`relative z-10 mx-auto max-w-7xl ${
-          isSplit ? "grid gap-10 lg:grid-cols-12 lg:items-end" : ""
-        }`}
-      >
-        <div className={isSplit ? "lg:col-span-7" : isCentered ? "text-center" : ""}>
-          <p className={`mb-6 text-xs uppercase tracking-[0.24em] ${mutedText}`}>
-            {eyebrow}
-          </p>
-          <WordsPullUp
-            id="page-title"
-            text={title}
-            headingLevel={1}
-            className={`${titleClass} ${isLight ? "text-black" : "text-primary"}`}
-          />
-          <p
-            className={`mt-7 max-w-2xl text-base leading-relaxed sm:text-lg ${mutedText} ${
-              isCentered ? "mx-auto" : ""
-            }`}
-          >
-            {description}
-          </p>
-          {children ? (
-            <div className={`mt-8 ${isCentered ? "flex justify-center" : ""}`}>
-              {children}
-            </div>
-          ) : null}
-        </div>
-        {aside ? (
-          <div className={isSplit ? "lg:col-span-5" : "mt-8"}>{aside}</div>
-        ) : null}
+      <div className="hm-page-art" aria-hidden="true">
+        <div className="hm-page-art-image" />
+        <div className="hm-page-art-shade" />
+        <FallCanvas
+          speed={0.8}
+          style={PAGE_FALL_STYLE}
+          className="hm-page-fall"
+        />
+        <div className="hm-page-glow" />
+        <ParticleCanvas
+          kind="mote"
+          count={38}
+          box={PAGE_PARTICLE_BOX}
+          className="hm-page-particles"
+        />
       </div>
+
+      <div
+        className={`hm-internal-hero__inner ${aside ? "" : "hm-internal-hero__inner--wide"}`}
+      >
+        <div className="hm-internal-hero__copy">
+          <p className="hm-kicker">{eyebrow}</p>
+          <h1 id="page-title" className="hm-page-title">
+            {title}
+          </h1>
+          <p className="hm-page-description">{description}</p>
+          {children ? <div className="hm-page-actions">{children}</div> : null}
+        </div>
+        {aside ? <aside className="hm-page-aside">{aside}</aside> : null}
+      </div>
+      <span className="hm-page-index" aria-hidden="true">
+        {eyebrow} / StackCraft Studios
+      </span>
     </section>
   );
 }

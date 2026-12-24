@@ -9,16 +9,10 @@ export function NotFoundPage() {
       title="This page took a wrong turn."
       description="The page you’re looking for isn’t here. Head back home or explore our services."
       variant="manifesto"
-      tone="light"
+      scene="hero"
     >
-      <Link
-        to="/"
-        className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-black py-2 pl-5 pr-3 text-sm font-medium text-primary"
-      >
-        <ArrowLeft
-          aria-hidden="true"
-          className="h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-        />
+      <Link to="/" className="hm-btn">
+        <ArrowLeft aria-hidden="true" />
         Back to home
       </Link>
     </PageHero>

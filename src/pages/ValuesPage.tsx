@@ -12,17 +12,11 @@ export function ValuesPage() {
         title="Built around what matters."
         description="Clear thinking, careful building, and accessible experiences are the principles behind every StackCraft Studios project."
         variant="manifesto"
-        tone="light"
+        scene="finale"
       >
-        <Link
-          to="/approach"
-          className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-black py-2 pl-5 pr-3 text-sm font-medium text-primary"
-        >
+        <Link to="/approach" className="hm-btn">
           See our approach
-          <ArrowUpRight
-            aria-hidden="true"
-            className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:-translate-y-0"
-          />
+          <ArrowUpRight aria-hidden="true" />
         </Link>
       </PageHero>
       <ValuesManifesto />

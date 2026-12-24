@@ -18,23 +18,16 @@ export function CopyEmailButton() {
   };
 
   return (
-    <div className="mt-5">
-      <button
-        type="button"
-        onClick={copyEmail}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/30 px-4 py-2 text-sm text-primary transition-colors hover:bg-primary hover:text-black focus-visible:bg-primary focus-visible:text-black"
-      >
+    <div>
+      <button type="button" onClick={copyEmail} className="hm-copy-button">
         {status === "copied" ? (
-          <Check aria-hidden="true" className="h-4 w-4" />
+          <Check aria-hidden="true" />
         ) : (
-          <Copy aria-hidden="true" className="h-4 w-4" />
+          <Copy aria-hidden="true" />
         )}
         {status === "copied" ? "Email copied" : "Copy email address"}
       </button>
-      <p
-        className="mt-2 min-h-5 text-xs leading-relaxed text-primary/80"
-        aria-live="polite"
-      >
+      <p className="hm-copy-status" aria-live="polite">
         {status === "copied"
           ? "Email address copied to your clipboard."
           : status === "error"

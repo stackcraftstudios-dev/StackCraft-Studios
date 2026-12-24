@@ -13,22 +13,15 @@ export function ServicesPage() {
         title="Services that cover the whole website."
         description="From the first page structure to the final interface details, we bring design and development together around your business goals."
         variant="split"
+        scene="rites"
         aside={
-          <nav
-            aria-label="Service sections"
-            className="rounded-3xl border border-primary/15 bg-black/40 p-6"
-          >
-            <p className="text-xs uppercase tracking-[0.24em] text-primary/80">
-              Service index
-            </p>
-            <ol className="mt-5 space-y-2">
+          <nav aria-label="Service sections" className="hm-side-index">
+            <p className="hm-kicker">Service index</p>
+            <ol>
               {TEXT_CARDS.map((card) => (
                 <li key={card.slug}>
-                  <Link
-                    to={`/services#${card.slug}`}
-                    className="flex min-h-11 items-center gap-4 rounded-md text-sm text-primary/80 hover:text-primary"
-                  >
-                    <span className="text-xs text-primary/70">{card.number}</span>
+                  <Link to={`/services#${card.slug}`}>
+                    <span className="hm-side-index-number">{card.number}</span>
                     <span>{card.title.replace(".", "")}</span>
                   </Link>
                 </li>
@@ -37,21 +30,14 @@ export function ServicesPage() {
           </nav>
         }
       >
-        <Link
-          to="/contact"
-          className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-primary py-2 pl-5 pr-3 text-sm font-medium text-black"
-        >
+        <Link to="/contact" className="hm-btn">
           Ask about a service
-          <ArrowUpRight
-            aria-hidden="true"
-            className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:-translate-y-0"
-          />
+          <ArrowUpRight aria-hidden="true" />
         </Link>
       </PageHero>
       <ServiceMenu />
       <CallToAction
         eyebrow="Services next"
-        tone="light"
         title="Not sure which service fits?"
         description="Tell us what you’re trying to achieve and we’ll help you identify a practical starting point."
       />

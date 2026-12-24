@@ -4,6 +4,8 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import ScrollProgress from "./components/ScrollProgress";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
+import InternalPage from "./components/InternalPage";
+import "./components/hollowmere/internal-pages.css";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import WorkPage from "./pages/WorkPage";
@@ -115,14 +117,38 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="bg-black">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/work" element={<WorkPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/approach" element={<ApproachPage />} />
-          <Route path="/values" element={<ValuesPage />} />
-          <Route path="/faq" element={<FaqPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
+          <Route
+            path="/about"
+            element={<InternalPage><AboutPage /></InternalPage>}
+          />
+          <Route
+            path="/work"
+            element={<InternalPage><WorkPage /></InternalPage>}
+          />
+          <Route
+            path="/services"
+            element={<InternalPage><ServicesPage /></InternalPage>}
+          />
+          <Route
+            path="/approach"
+            element={<InternalPage><ApproachPage /></InternalPage>}
+          />
+          <Route
+            path="/values"
+            element={<InternalPage><ValuesPage /></InternalPage>}
+          />
+          <Route
+            path="/faq"
+            element={<InternalPage><FaqPage /></InternalPage>}
+          />
+          <Route
+            path="/contact"
+            element={<InternalPage><ContactPage /></InternalPage>}
+          />
+          <Route
+            path="*"
+            element={<InternalPage><NotFoundPage /></InternalPage>}
+          />
         </Routes>
       </main>
       <SiteFooter />

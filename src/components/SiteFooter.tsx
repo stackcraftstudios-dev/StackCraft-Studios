@@ -19,54 +19,44 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-primary/15 bg-black px-4 py-12 sm:px-6 md:px-8">
-      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
+    <footer className="hm-footer">
+      <div className="hm-footer__inner">
         <div>
-          <Link
-            to="/"
-            className="inline-flex min-h-11 items-center text-lg font-bold text-primary"
-          >
-            {STUDIO_NAME}
+          <Link to="/" className="hm-footer__brand-link" aria-label="StackCraft Studios home">
+            <svg viewBox="0 0 26 24" aria-hidden="true" className="hm-footer__mark">
+              <path d="M13 1L25 23H1Z" fill="currentColor" />
+              <circle cx="13" cy="15.2" r="3.4" fill="#110A2A" />
+              <circle cx="14.4" cy="14.4" r="3" fill="currentColor" />
+            </svg>
+            <span>{STUDIO_NAME}</span>
           </Link>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-primary/80">
+          <p className="hm-footer__brand-copy">
             {STUDIO_CO_FOUNDERS} are co-founders leading a {STUDIO_TEAM_SIZE}-member
             team of designers and developers, with 5+ years of experience
             building websites for businesses.
           </p>
         </div>
         <nav aria-label="Footer navigation">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-primary/80">
-            Explore
-          </h2>
-          <ul className="mt-3 grid grid-cols-2 gap-1">
+          <h2 className="hm-footer__title">Explore</h2>
+          <ul className="hm-footer__links">
             {FOOTER_LINKS.map((item) => (
               <li key={item.label}>
-                <Link
-                  to={item.to}
-                  className="inline-flex min-h-11 items-center text-sm text-primary/80 hover:text-primary"
-                >
-                  {item.label}
-                </Link>
+                <Link to={item.to}>{item.label}</Link>
               </li>
             ))}
           </ul>
         </nav>
         <div>
-          <h2 className="text-xs uppercase tracking-[0.2em] text-primary/80">
-            Contact
-          </h2>
-          <a
-            href={CONTACT_HREF}
-            className="mt-3 inline-flex min-h-11 max-w-full items-center break-all text-sm text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary"
-          >
+          <h2 className="hm-footer__title">Contact</h2>
+          <a href={CONTACT_HREF} className="hm-footer__email">
             {CONTACT_EMAIL}
           </a>
-          <p className="mt-2 text-sm leading-relaxed text-primary/80">
+          <p className="hm-footer__contact-copy">
             Project inquiries, collaborations, and website improvements.
           </p>
         </div>
       </div>
-      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-2 border-t border-primary/10 pt-5 text-xs text-primary/80 sm:flex-row sm:items-center sm:justify-between">
+      <div className="hm-footer__bottom">
         <p>© {new Date().getFullYear()} {STUDIO_NAME}. All rights reserved.</p>
         <p>Thoughtful design. Reliable code. Real results.</p>
       </div>
