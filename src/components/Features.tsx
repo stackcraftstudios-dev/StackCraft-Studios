@@ -1,7 +1,10 @@
+import { lazy, Suspense } from "react";
 import SectionReveal from "./SectionReveal";
 import FeatureCard from "./features/FeatureCard";
 import VideoFeatureCard from "./features/VideoFeatureCard";
 import { TEXT_CARDS } from "./features/data";
+
+const DeveloperShowcase = lazy(() => import("./developer/DeveloperShowcase"));
 
 export function Features() {
   return (
@@ -38,6 +41,19 @@ export function Features() {
             ))}
           </div>
         </div>
+
+        <Suspense
+          fallback={
+            <div
+              className="mt-12 flex min-h-80 items-center justify-center rounded-[22px] border border-white/10 bg-white/5 px-6 text-sm text-white/60"
+              role="status"
+            >
+              Loading build lab…
+            </div>
+          }
+        >
+          <DeveloperShowcase />
+        </Suspense>
       </SectionReveal>
     </section>
   );

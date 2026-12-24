@@ -1186,6 +1186,17 @@ textarea.hm-input {
   margin: 0;
 }
 
+.hm-form-fallback {
+  color: var(--ember);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hm-form-actions .hm-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .hm-internal-page strong {
   color: var(--ink);
   font-weight: 600;

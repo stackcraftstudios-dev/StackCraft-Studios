@@ -13,7 +13,7 @@ Contact: [stackcraftstudios@gmail.com](mailto:stackcraftstudios@gmail.com)
 - `/approach` — Light process hero, timeline, and working-standard checklist
 - `/values` — Manifesto-style values page with a dedicated accessibility panel
 - `/faq` — Numbered FAQ directory with a direct-contact card
-- `/contact` — Split contact hero, validated email-draft form, copy-email control, and inquiry checklist
+- `/contact` — Split contact hero, validated inquiry form with Supabase/email fallback, copy-email control, and inquiry checklist
 
 The app uses client-side routing. `vercel.json` provides the SPA fallback for direct visits to these routes.
 
@@ -21,7 +21,11 @@ The app uses client-side routing. `vercel.json` provides the SPA fallback for di
 
 The site includes a skip link, semantic landmarks and headings, keyboard-friendly navigation, visible focus states, responsive layouts, reduced-motion support, and play/pause controls for background videos. Cards use subtle pointer-based 3D tilt and entrance effects that are disabled when reduced motion is requested. Decorative media is hidden from assistive technology, while meaningful links and controls have accessible names.
 
-The contact form validates required fields and opens a pre-filled email draft in the visitor’s email app. It does not claim to send a message automatically; visitors review and send the draft themselves.
+The contact form validates required fields. When Supabase is configured, it stores inquiries in the `contact_submissions` table. Without configuration, or if the database is unavailable, it preserves the visitor’s details and offers the original pre-filled email draft. Visitors using the draft review and send it themselves.
+
+To enable database submissions, apply `supabase/migrations/20261222000000_create_contact_submissions.sql` in a Supabase project, then copy `.env.example` to `.env.local` and add that project’s public URL and publishable key. The migration enables row-level security and allows public inserts without public read, update, or delete access. Never put a service-role or secret key in a Vite environment variable.
+
+The homepage also includes an original, interactive Three.js build-lab showcase with three procedural models. It supports pointer and keyboard rotation and respects reduced-motion preferences.
 
 ## Development
 

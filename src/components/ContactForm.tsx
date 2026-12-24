@@ -1,52 +1,97 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { CONTACT_EMAIL } from "../constants";
+import {
+  isSupabaseConfigured,
+  submitContactInquiry,
+  type ContactInquiry,
+} from "../lib/supabase";
 
 const inputClassName = "hm-input";
 
+type FormStatus = "idle" | "draft" | "sending" | "sent" | "fallback";
+
+function getInquiry(data: FormData): ContactInquiry {
+  return {
+    name: String(data.get("name") ?? "").trim(),
+    email: String(data.get("email") ?? "").trim(),
+    business: String(data.get("business") ?? "").trim(),
+    service: String(data.get("service") ?? "").trim(),
+    message: String(data.get("message") ?? "").trim(),
+  };
+}
+
+function getEmailDraft(inquiry: ContactInquiry) {
+  const subject = encodeURIComponent(`Project inquiry from ${inquiry.name}`);
+  const body = encodeURIComponent(
+    [
+      `Name: ${inquiry.name}`,
+      `Email: ${inquiry.email}`,
+      inquiry.business ? `Business: ${inquiry.business}` : "",
+      inquiry.service ? `Service: ${inquiry.service}` : "",
+      "",
+      inquiry.message,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  );
+  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+}
+
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "draft">("idle");
+  const [status, setStatus] = useState<FormStatus>("idle");
   const [error, setError] = useState("");
+  const [draftHref, setDraftHref] = useState("");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const openEmailDraft = (inquiry: ContactInquiry) => {
+    const href = getEmailDraft(inquiry);
+    setDraftHref(href);
+    try {
+      setError("");
+      setStatus("draft");
+      window.location.assign(href);
+    } catch {
+      setStatus("fallback");
+      setError("We couldn’t open your email app. Use the email draft link instead.");
+    }
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const business = String(data.get("business") ?? "").trim();
-    const service = String(data.get("service") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    if (status === "sending") return;
 
-    if (!name || !email || !message) {
+    const form = event.currentTarget;
+    const inquiry = getInquiry(new FormData(form));
+
+    if (!inquiry.name || !inquiry.email || !inquiry.message) {
       setError("Please complete your name, email, and project details.");
       form.reportValidity();
       return;
     }
 
-    const subject = encodeURIComponent(`Project inquiry from ${name}`);
-    const body = encodeURIComponent(
-      [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        business ? `Business: ${business}` : "",
-        service ? `Service: ${service}` : "",
-        "",
-        message,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-    );
+    // Keep the original, useful behaviour when no Supabase project is connected.
+    if (!isSupabaseConfigured) {
+      openEmailDraft(inquiry);
+      return;
+    }
 
+    setError("");
+    setStatus("sending");
     try {
-      setError("");
-      setStatus("draft");
-      window.location.assign(
-        `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`,
-      );
+      const saved = await submitContactInquiry(inquiry);
+      if (!saved) {
+        openEmailDraft(inquiry);
+        return;
+      }
+      form.reset();
+      setStatus("sent");
     } catch {
-      setStatus("idle");
-      setError("We couldn’t open your email app. Please use the email link instead.");
+      // Never discard the visitor's work if the network or database is unavailable.
+      setDraftHref(getEmailDraft(inquiry));
+      setStatus("fallback");
+      setError(
+        "We couldn’t save your inquiry just now. Your details are still here—use the email draft link to send them.",
+      );
     }
   };
 
@@ -66,6 +111,7 @@ export function ContactForm() {
             name="name"
             autoComplete="name"
             placeholder="Your name"
+            maxLength={120}
             required
           />
         </label>
@@ -78,6 +124,7 @@ export function ContactForm() {
             autoComplete="email"
             inputMode="email"
             placeholder="you@business.com"
+            maxLength={320}
             required
           />
         </label>
@@ -89,6 +136,7 @@ export function ContactForm() {
             name="business"
             autoComplete="organization"
             placeholder="Your business"
+            maxLength={160}
           />
         </label>
         <label className="hm-field">
@@ -108,26 +156,42 @@ export function ContactForm() {
             name="message"
             rows={5}
             placeholder="What does your business do, and what would you like the website to achieve?"
+            maxLength={5000}
             required
           />
         </label>
       </div>
       <div className="hm-form-actions">
-        <button type="submit" className="hm-btn">
-          Create email draft
+        <button type="submit" className="hm-btn" disabled={status === "sending"}>
+          {status === "sending"
+            ? "Sending inquiry…"
+            : isSupabaseConfigured
+              ? "Send inquiry"
+              : "Create email draft"}
           <ArrowUpRight aria-hidden="true" />
         </button>
         <span className="hm-form-note">Required fields are marked *</span>
       </div>
       <p id="contact-form-note" className="hm-form-note">
-        This opens your email app with a pre-filled draft. Nothing is sent
-        automatically—review the message and press send in your email app.
+        {isSupabaseConfigured
+          ? "Send your project details directly to our team, or use the email fallback if you prefer."
+          : "This opens your email app with a pre-filled draft. Nothing is sent automatically—review the message and press send in your email app."}
       </p>
       <div aria-live="polite" className="hm-form-status">
         {status === "draft" ? (
           <p>
             Your email draft should be open now. If it didn’t open, use the email
             link on this page.
+          </p>
+        ) : null}
+        {status === "sent" ? (
+          <p>Thank you—your project inquiry has been received.</p>
+        ) : null}
+        {(status === "draft" || status === "fallback") && draftHref ? (
+          <p>
+            <a className="hm-form-fallback" href={draftHref}>
+              Open your pre-filled email draft
+            </a>
           </p>
         ) : null}
         {error ? (

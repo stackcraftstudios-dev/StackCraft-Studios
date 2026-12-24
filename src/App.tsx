@@ -1,5 +1,10 @@
 import { useEffect } from "react";
-import { MotionConfig, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 import { Route, Routes, useLocation } from "react-router-dom";
 import ScrollProgress from "./components/ScrollProgress";
 import SiteHeader from "./components/SiteHeader";
@@ -17,6 +22,7 @@ import FaqPage from "./pages/FaqPage";
 import ContactPage from "./pages/ContactPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { STUDIO_CO_FOUNDERS, STUDIO_TEAM_SIZE } from "./constants";
+import "./App.css";
 
 const PAGE_META: Record<string, { title: string; description: string }> = {
   "/": {
@@ -73,16 +79,22 @@ function getPageMeta(pathname: string) {
   );
 }
 
-function RouteEffects() {
-  const location = useLocation();
-  const reduceMotion = useReducedMotion();
+type RouteLocation = ReturnType<typeof useLocation>;
+
+function RouteMetadata({ location }: { location: RouteLocation }) {
   const meta = getPageMeta(location.pathname);
 
   useEffect(() => {
     document.title = meta.title;
-    const description = document.querySelector('meta[name="description"]');
+    const description = document.querySelector("meta[name='description']");
     description?.setAttribute("content", meta.description);
   }, [meta.description, meta.title]);
+
+  return null;
+}
+
+function RouteEffects({ location }: { location: RouteLocation }) {
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const main = document.getElementById("main-content");
@@ -107,6 +119,75 @@ function RouteEffects() {
   return null;
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <>
+      <RouteMetadata location={location} />
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={location.pathname}
+          className="page-transition"
+          initial={
+            reduceMotion
+              ? false
+              : { opacity: 0, y: 18, filter: "blur(7px)" }
+          }
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={
+            reduceMotion
+              ? { opacity: 0 }
+              : { opacity: 0, y: -12, filter: "blur(7px)" }
+          }
+          transition={{
+            duration: reduceMotion ? 0 : 0.34,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          <RouteEffects location={location} />
+          <Routes location={location}>
+            <Route path="/" element={<HomePage />} />
+            <Route
+              path="/about"
+              element={<InternalPage><AboutPage /></InternalPage>}
+            />
+            <Route
+              path="/work"
+              element={<InternalPage><WorkPage /></InternalPage>}
+            />
+            <Route
+              path="/services"
+              element={<InternalPage><ServicesPage /></InternalPage>}
+            />
+            <Route
+              path="/approach"
+              element={<InternalPage><ApproachPage /></InternalPage>}
+            />
+            <Route
+              path="/values"
+              element={<InternalPage><ValuesPage /></InternalPage>}
+            />
+            <Route
+              path="/faq"
+              element={<InternalPage><FaqPage /></InternalPage>}
+            />
+            <Route
+              path="/contact"
+              element={<InternalPage><ContactPage /></InternalPage>}
+            />
+            <Route
+              path="*"
+              element={<InternalPage><NotFoundPage /></InternalPage>}
+            />
+          </Routes>
+        </motion.div>
+      </AnimatePresence>
+    </>
+  );
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -116,44 +197,9 @@ export default function App() {
       </a>
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="bg-black">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route
-            path="/about"
-            element={<InternalPage><AboutPage /></InternalPage>}
-          />
-          <Route
-            path="/work"
-            element={<InternalPage><WorkPage /></InternalPage>}
-          />
-          <Route
-            path="/services"
-            element={<InternalPage><ServicesPage /></InternalPage>}
-          />
-          <Route
-            path="/approach"
-            element={<InternalPage><ApproachPage /></InternalPage>}
-          />
-          <Route
-            path="/values"
-            element={<InternalPage><ValuesPage /></InternalPage>}
-          />
-          <Route
-            path="/faq"
-            element={<InternalPage><FaqPage /></InternalPage>}
-          />
-          <Route
-            path="/contact"
-            element={<InternalPage><ContactPage /></InternalPage>}
-          />
-          <Route
-            path="*"
-            element={<InternalPage><NotFoundPage /></InternalPage>}
-          />
-        </Routes>
+        <AnimatedRoutes />
       </main>
       <SiteFooter />
-      <RouteEffects />
     </MotionConfig>
   );
 }

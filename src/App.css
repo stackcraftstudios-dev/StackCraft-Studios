@@ -1,0 +1,15 @@
+.page-transition {
+  min-height: 100%;
+  transform-origin: center top;
+}
+
+.page-transition:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    filter: none !important;
+    transform: none !important;
+  }
+}

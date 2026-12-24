@@ -30,7 +30,7 @@ export function ContactPage() {
             </a>
             <CopyEmailButton />
             <p className="hm-body">
-              Nothing is sent until you review and send your message.
+              Prefer to write directly? Use the address above or the copy button.
             </p>
           </div>
         }
@@ -59,7 +59,7 @@ export function ContactPage() {
             </p>
             <p className="hm-body">
               Prefer email? Use the address above or the copy button. The form
-              prepares a draft for you to review.
+              also keeps an email draft available as a fallback.
             </p>
           </div>
           <div>

@@ -415,19 +415,21 @@
 }
 
 .hm-letter-inner {
+  --letter-color: var(--ink);
   display: inline-block;
-  color: var(--ink);
+  color: var(--letter-color);
   transform-style: preserve-3d;
   transition: color 220ms, text-shadow 220ms, transform 220ms var(--ease);
 }
 
 .hm-letter-inner--accent {
-  color: #ffd0a3;
-  text-shadow: 0 0 22px rgba(255, 154, 60, 0.28);
+  --letter-color: var(--ember);
+  color: var(--letter-color);
+  text-shadow: 0 0 26px rgba(255, 154, 60, 0.38);
 }
 
 .hm-letter-inner:hover {
-  color: #fff;
+  color: var(--letter-color);
   text-shadow:
     -2px 0 rgba(140, 205, 255, 0.8),
     2px 0 rgba(255, 154, 60, 0.75),
