@@ -37,7 +37,7 @@ type InquiryStep = {
   description?: string;
   kind: FieldKind;
   options?: readonly string[];
-  required?: boolean;
+  required: boolean;
   placeholder?: string;
   autoComplete?: string;
   inputMode?: "email";
@@ -76,6 +76,7 @@ const STEPS: readonly InquiryStep[] = [
     question: "What’s your business or project name?",
     description: "You can use your brand name or a working title.",
     kind: "text",
+    required: true,
     placeholder: "Your business or project",
     autoComplete: "organization",
     maxLength: 160,
@@ -147,8 +148,9 @@ const STEPS: readonly InquiryStep[] = [
   {
     key: "message",
     question: "Anything else we should know?",
-    description: "Optional — share references, features, deadlines, or anything important.",
+    description: "Share references, features, deadlines, or anything important.",
     kind: "textarea",
+    required: true,
     placeholder: "Tell us a little more…",
     maxLength: 5000,
   },
@@ -169,7 +171,6 @@ function getEmailDraft(answers: InquiryAnswers) {
 
 function isStepValid(step: InquiryStep, answers: InquiryAnswers) {
   const value = answers[step.key].trim();
-  if (!step.required) return true;
   if (!value) return false;
   if (step.kind === "email") {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -243,8 +244,8 @@ export function ProjectInquiryForm({
     if (!isStepValid(step, answers)) {
       setError(
         step.kind === "email"
-          ? "Please enter a valid email address before continuing."
-          : "Please answer this question before continuing.",
+          ? `Please enter a valid email address before ${isLastStep ? "sending" : "continuing"}.`
+          : `Please provide an answer before ${isLastStep ? "sending" : "continuing"}.`,
       );
       questionRef.current?.focus();
       return;
@@ -269,14 +270,14 @@ export function ProjectInquiryForm({
         },
         body: JSON.stringify({
           website_type: answers.websiteType,
-          business_or_project: answers.business || "Not provided",
+          business_or_project: answers.business,
           project_goal: answers.goal,
           services_needed: answers.services,
           budget_range: answers.budget,
           launch_timeline: answers.timeline,
           name: answers.name,
           email: answers.email,
-          additional_details: answers.message || "None",
+          additional_details: answers.message,
           source: "StackCraft Studios website",
           _subject: `New project inquiry from ${answers.name}`,
           _replyto: answers.email,
@@ -466,8 +467,9 @@ export function ProjectInquiryForm({
         </button>
       </div>
       <p className="pi-form-note">
-        Your answers will be sent to StackCraft Studios when you submit the final
-        question. You can go back to review them at any time.
+        Every question requires an answer. Your answers will be sent to StackCraft
+        Studios when you submit the final question. You can go back to review them
+        at any time.
       </p>
     </form>
   );

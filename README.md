@@ -21,7 +21,7 @@ The app uses client-side routing. `vercel.json` provides the SPA fallback for di
 
 The site includes a skip link, semantic landmarks and headings, keyboard-friendly navigation, visible focus states, responsive layouts, reduced-motion support, and play/pause controls for background videos. Cards use subtle pointer-based 3D tilt and entrance effects that are disabled when reduced motion is requested. Decorative media is hidden from assistive technology, while meaningful links and controls have accessible names.
 
-The project questionnaire opens from the homepage and other project CTAs, and is also available inline on `/contact`. It validates each question, preserves answers when visitors go back, and sends the complete inquiry to Formspree after the final question. If delivery fails, the answers remain on screen and a pre-filled email draft is offered as a fallback.
+The project questionnaire opens from the homepage and other project CTAs, and is also available inline on `/contact`. Every question requires an answer, with choices provided where appropriate. It preserves answers when visitors go back, and sends the complete inquiry to Formspree after the final question. If delivery fails, the answers remain on screen and a pre-filled email draft is offered as a fallback.
 
 The Formspree endpoint is `https://formspree.io/f/mrpkrpad` (`FORMSPREE_ENDPOINT` in `src/constants.ts`). Make sure that form’s destination is `stackcraftstudios@gmail.com` and complete any one-time activation requested by Formspree. The form endpoint is public and does not require a secret key in the Vite app.
 

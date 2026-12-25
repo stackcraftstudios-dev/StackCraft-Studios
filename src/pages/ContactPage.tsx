@@ -80,8 +80,8 @@ export function ContactPage() {
               A useful project brief
             </h2>
             <p className="hm-body">
-              Include as much as you can. If something is missing, that’s okay—
-              we can discuss it together.
+              Share what you know about your project. We can discuss anything
+              that needs clarification when we review your answers.
             </p>
           </div>
           <ul className="hm-check-list">
