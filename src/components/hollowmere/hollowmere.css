@@ -101,12 +101,12 @@
 
 .hm-glow {
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(210, 166, 94, 0.7), rgba(178, 122, 50, 0.22) 50%, transparent);
+  background: radial-gradient(closest-side, rgba(255, 150, 60, 0.7), rgba(255, 110, 40, 0.22) 50%, transparent);
   animation: hm-flicker 2.8s steps(1, end) infinite;
 }
 
 .hm-glow.hm-cold {
-  background: radial-gradient(closest-side, rgba(232, 196, 126, 0.6), rgba(210, 166, 94, 0.2) 50%, transparent);
+  background: radial-gradient(closest-side, rgba(150, 235, 255, 0.6), rgba(110, 190, 255, 0.2) 50%, transparent);
   animation: hm-breathe 3.8s ease-in-out infinite;
 }
 
@@ -116,7 +116,7 @@
 
 .hm-mist {
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(232, 196, 126, 0.55), rgba(210, 166, 94, 0.18) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(170, 235, 255, 0.55), rgba(120, 200, 255, 0.18) 55%, transparent);
   animation: hm-breathe 4.6s ease-in-out infinite;
 }
 
