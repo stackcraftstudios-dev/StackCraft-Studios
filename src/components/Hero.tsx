@@ -6,7 +6,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ProjectInquiryButton } from "./ProjectInquiry";
 import WordsPullUp from "./WordsPullUp";
 import AmbientGlow from "./AmbientGlow";
 import VideoControl from "./VideoControl";
@@ -162,9 +162,8 @@ export function Hero() {
                 }}
                 className="inline-flex"
               >
-                <Link
+                <ProjectInquiryButton
                   id="contact"
-                  to="/contact"
                   aria-label={`Start a project with ${STUDIO_NAME}`}
                   className="group inline-flex items-center gap-2 rounded-full bg-primary py-2 pl-5 pr-2 transition-all duration-300 hover:gap-3 motion-reduce:transition-none motion-reduce:hover:gap-2"
                 >
@@ -177,7 +176,7 @@ export function Hero() {
                       className="h-4 w-4 text-primary sm:h-5 sm:w-5"
                     />
                   </span>
-                </Link>
+                </ProjectInquiryButton>
               </motion.div>
             </div>
           </div>

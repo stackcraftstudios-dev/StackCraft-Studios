@@ -7,6 +7,7 @@ import {
   SEAM_IMAGES,
 } from "../../data/hollowmere";
 import { STUDIO_CO_FOUNDERS, STUDIO_NAME, STUDIO_TEAM_SIZE } from "../../constants";
+import { ProjectInquiryButton } from "../ProjectInquiry";
 import { FallCanvas, ParticleCanvas } from "./CanvasEffects";
 import { Bat, Ghost } from "./Sprites";
 import "./hollowmere.css";
@@ -149,15 +150,28 @@ function StudioButton({
   to,
   children,
   ghost = false,
+  project = false,
 }: {
   to: string;
   children: ReactNode;
   ghost?: boolean;
+  project?: boolean;
 }) {
-  return (
-    <Link to={to} className={`hm-btn ${ghost ? "hm-btn-ghost" : ""}`}>
+  const className = `hm-btn ${ghost ? "hm-btn-ghost" : ""}`;
+  const content = (
+    <>
       <span>{children}</span>
       <ArrowUpRight aria-hidden="true" />
+    </>
+  );
+
+  if (project) {
+    return <ProjectInquiryButton className={className}>{content}</ProjectInquiryButton>;
+  }
+
+  return (
+    <Link to={to} className={className}>
+      {content}
     </Link>
   );
 }
@@ -196,7 +210,7 @@ function HeroCopy() {
           We turn ambitious ideas into clear, responsive websites.
         </p>
         <div className="hm-hero-actions">
-          <StudioButton to="/contact">Start a project</StudioButton>
+          <StudioButton to="/contact" project>Start a project</StudioButton>
           <Link to="/about" className="hm-text-link">
             Explore our story <ArrowUpRight aria-hidden="true" />
           </Link>
@@ -440,7 +454,7 @@ export function HollowmereDescent() {
           <RevealLine><p>Tell us what your business needs. We’ll discuss the audience, the goals, and the right next step—no complicated brief required.</p></RevealLine>
           <RevealLine><h3>Build toward launch.</h3></RevealLine>
           <RevealLine><p>From discovery and design to development and refinement, we keep every decision clear and every screen considered.</p></RevealLine>
-          <RevealLine><StudioButton to="/contact">Start a project</StudioButton></RevealLine>
+          <RevealLine><StudioButton to="/contact" project>Start a project</StudioButton></RevealLine>
         </CopyBlock>
       </section>
 
@@ -461,7 +475,7 @@ export function HollowmereDescent() {
           <div className="hm-rule" />
           <RevealLine><p>Bring us the idea, the half-formed thought, or the website that needs a new direction. We’ll start there.</p></RevealLine>
           <RevealLine className="hm-finale-actions">
-            <StudioButton to="/contact">Get in touch</StudioButton>
+            <StudioButton to="/contact" project>Get in touch</StudioButton>
             <StudioButton to="/work" ghost>Explore our work</StudioButton>
           </RevealLine>
         </CopyBlock>

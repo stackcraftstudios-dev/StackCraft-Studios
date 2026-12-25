@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import ServiceMenu from "../components/services/ServiceMenu";
 import CallToAction from "../components/CallToAction";
+import { ProjectInquiryButton } from "../components/ProjectInquiry";
 import { TEXT_CARDS } from "../components/features/data";
 
 export function ServicesPage() {
@@ -30,10 +31,10 @@ export function ServicesPage() {
           </nav>
         }
       >
-        <Link to="/contact" className="hm-btn">
+        <ProjectInquiryButton className="hm-btn">
           Ask about a service
           <ArrowUpRight aria-hidden="true" />
-        </Link>
+        </ProjectInquiryButton>
       </PageHero>
       <ServiceMenu />
       <CallToAction

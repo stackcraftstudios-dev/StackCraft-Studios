@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ProjectInquiryButton } from "./ProjectInquiry";
 import { CONTACT_HREF } from "../constants";
 import { HOLLOWMERE_ASSETS } from "../data/hollowmere";
 import SectionReveal from "./SectionReveal";
@@ -37,10 +37,10 @@ export function CallToAction({
           </h2>
           <p className="hm-body">{description}</p>
           <div className="hm-page-actions">
-            <Link to="/contact" className="hm-btn">
+            <ProjectInquiryButton className="hm-btn">
               Start a conversation
               <ArrowUpRight aria-hidden="true" />
-            </Link>
+            </ProjectInquiryButton>
             <a href={CONTACT_HREF} className="hm-link">
               Email us directly
             </a>

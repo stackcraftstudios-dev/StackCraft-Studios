@@ -4,6 +4,7 @@ import PageHero from "../components/PageHero";
 import SectionReveal from "../components/SectionReveal";
 import CopyEmailButton from "../components/CopyEmailButton";
 import ContactForm from "../components/ContactForm";
+import { ProjectInquiryButton } from "../components/ProjectInquiry";
 import { CONTACT_EMAIL, CONTACT_HREF } from "../constants";
 import { PROJECT_CHECKLIST } from "../data/site";
 
@@ -35,10 +36,10 @@ export function ContactPage() {
           </div>
         }
       >
-        <Link to="/contact#project-inquiry" className="hm-btn">
+        <ProjectInquiryButton className="hm-btn">
           Start your inquiry
           <ArrowUpRight aria-hidden="true" />
-        </Link>
+        </ProjectInquiryButton>
       </PageHero>
 
       <section
@@ -58,8 +59,8 @@ export function ContactPage() {
               to start a useful conversation about the right next step.
             </p>
             <p className="hm-body">
-              Prefer email? Use the address above or the copy button. The form
-              also keeps an email draft available as a fallback.
+              Answer a few guided questions and we’ll email your project details
+              to our team. You can go back to review your answers before sending.
             </p>
           </div>
           <div>
@@ -74,9 +75,9 @@ export function ContactPage() {
       >
         <SectionReveal className="hm-section-inner hm-standard-grid">
           <div>
-            <p className="hm-kicker">Before you send</p>
+            <p className="hm-kicker">Before you submit</p>
             <h2 id="contact-checklist-title" className="hm-display hm-display--small">
-              A useful first email
+              A useful project brief
             </h2>
             <p className="hm-body">
               Include as much as you can. If something is missing, that’s okay—

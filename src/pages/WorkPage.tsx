@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ProjectInquiryButton } from "../components/ProjectInquiry";
 import PageHero from "../components/PageHero";
 import WorkIndex from "../components/work/WorkIndex";
 import CallToAction from "../components/CallToAction";
@@ -14,10 +14,10 @@ export function WorkPage() {
         variant="bold"
         scene="night"
       >
-        <Link to="/contact" className="hm-btn">
+        <ProjectInquiryButton className="hm-btn">
           Discuss a project
           <ArrowUpRight aria-hidden="true" />
-        </Link>
+        </ProjectInquiryButton>
       </PageHero>
       <WorkIndex />
       <CallToAction

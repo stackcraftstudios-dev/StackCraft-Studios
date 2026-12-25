@@ -339,7 +339,8 @@
   translate: 0 var(--hm-copy-parallax, 0px);
 }
 
-.hm-hero-copy a {
+.hm-hero-copy a,
+.hm-hero-copy button {
   pointer-events: auto;
 }
 

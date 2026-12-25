@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ProjectInquiryButton } from "../components/ProjectInquiry";
 import PageHero from "../components/PageHero";
 import ApproachTimeline from "../components/approach/ApproachTimeline";
 import CallToAction from "../components/CallToAction";
@@ -28,10 +28,10 @@ export function ApproachPage() {
           </nav>
         }
       >
-        <Link to="/contact" className="hm-btn">
+        <ProjectInquiryButton className="hm-btn">
           Start the conversation
           <ArrowUpRight aria-hidden="true" />
-        </Link>
+        </ProjectInquiryButton>
       </PageHero>
       <ApproachTimeline />
       <CallToAction
