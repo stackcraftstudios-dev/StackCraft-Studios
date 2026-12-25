@@ -9,9 +9,9 @@
   min-height: 220px;
   overflow: hidden;
   padding: 20px;
-  border: 1px solid rgba(244, 240, 255, 0.14);
+  border: 1px solid rgba(247, 243, 234, 0.14);
   border-radius: 18px;
-  background: linear-gradient(135deg, #212121 0%, #171326 100%);
+  background: linear-gradient(135deg, #24272e 0%, #171a20 100%);
   color: var(--ink);
   transform-style: preserve-3d;
 }
@@ -23,7 +23,7 @@
   width: 190px;
   height: 190px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(140, 205, 255, 0.12), transparent 68%);
+  background: radial-gradient(circle, rgba(210, 166, 94, 0.12), transparent 68%);
   content: "";
   pointer-events: none;
 }
@@ -63,13 +63,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(191, 234, 255, 0.38);
-  background: rgba(17, 10, 42, 0.9);
-  color: #bfeaff;
+  border: 1px solid rgba(210, 166, 94, 0.38);
+  background: rgba(11, 13, 18, 0.9);
+  color: #e8c47e;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 10px;
   line-height: 1;
-  box-shadow: inset 0 0 18px rgba(140, 205, 255, 0.08);
+  box-shadow: inset 0 0 18px rgba(210, 166, 94, 0.08);
 }
 
 .feature-card__cube-face--front {
@@ -90,7 +90,7 @@
 
 .feature-card__cube-face--top {
   transform: rotateX(90deg) translateZ(var(--cube-half));
-  color: #ffd0a3;
+  color: #f3d28e;
 }
 
 .feature-card__cube-face--bottom {
@@ -103,7 +103,7 @@
 
 .feature-card__index {
   display: block;
-  color: rgba(244, 240, 255, 0.58);
+  color: rgba(247, 243, 234, 0.58);
   font-size: 11px;
   letter-spacing: 0.14em;
   line-height: 1;
@@ -120,7 +120,7 @@
 
 .feature-card__description {
   margin: 12px 0 0;
-  color: rgba(244, 240, 255, 0.72);
+  color: rgba(247, 243, 234, 0.72);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -138,7 +138,7 @@
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  color: rgba(244, 240, 255, 0.68);
+  color: rgba(247, 243, 234, 0.68);
   font-size: 11px;
   line-height: 1.45;
 }
@@ -148,7 +148,7 @@
   height: 13px;
   flex: none;
   margin-top: 1px;
-  color: #bfeaff;
+  color: #e8c47e;
 }
 
 .feature-card__link {
@@ -160,7 +160,7 @@
   color: var(--ink);
   font-size: 12px;
   text-decoration: underline;
-  text-decoration-color: rgba(244, 240, 255, 0.35);
+  text-decoration-color: rgba(247, 243, 234, 0.35);
   text-underline-offset: 4px;
 }
 

@@ -102,7 +102,7 @@ export function Hero() {
           <div className="grid grid-cols-12 items-end gap-4">
             <div
               className="col-span-12 md:col-span-8"
-              style={{ color: "#E1E0CC" }}
+              style={{ color: "#f7f3ea" }}
             >
               <span className="mb-3 block text-[10px] uppercase tracking-[0.24em] text-primary/80 sm:text-xs">
                 {STUDIO_NAME}

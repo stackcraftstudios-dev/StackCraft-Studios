@@ -23,10 +23,10 @@
 }
 
 :root {
-  --night: #110a2a;
-  --ink: #f4f0ff;
-  --soft: rgba(232, 226, 255, 0.78);
-  --ember: #ff9a3c;
+  --night: #0b0d12;
+  --ink: #f7f3ea;
+  --soft: rgba(247, 243, 234, 0.78);
+  --ember: #d2a65e;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   color-scheme: dark;
 }
@@ -71,7 +71,7 @@ main,
   justify-content: space-between;
   gap: 24px;
   padding: 0 2.2vw;
-  background: linear-gradient(rgba(17, 10, 42, 0.55), transparent);
+  background: linear-gradient(rgba(11, 13, 18, 0.55), transparent);
 }
 
 .hm-brand {
@@ -89,7 +89,7 @@ main,
 }
 
 .hm-brand > span > span {
-  color: rgba(244, 240, 255, 0.68);
+  color: rgba(247, 243, 234, 0.68);
   font-weight: 400;
 }
 
@@ -119,7 +119,7 @@ main,
 .hm-desktop-nav a,
 .hm-nav-contact,
 .hm-menu-button {
-  color: rgba(244, 240, 255, 0.82);
+  color: rgba(247, 243, 234, 0.82);
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
@@ -144,7 +144,7 @@ main,
   min-height: 38px;
   align-items: center;
   padding: 9px 14px;
-  border: 1px solid rgba(244, 240, 255, 0.6);
+  border: 1px solid rgba(247, 243, 234, 0.6);
   border-radius: 2px;
 }
 
@@ -160,9 +160,9 @@ main,
   align-items: center;
   gap: 7px;
   padding: 8px 12px;
-  border: 1px solid rgba(244, 240, 255, 0.35);
+  border: 1px solid rgba(247, 243, 234, 0.35);
   border-radius: 999px;
-  background: rgba(17, 10, 42, 0.75);
+  background: rgba(11, 13, 18, 0.75);
   cursor: pointer;
 }
 
@@ -178,9 +178,9 @@ main,
   display: grid;
   width: 220px;
   padding: 10px;
-  border: 1px solid rgba(244, 240, 255, 0.18);
+  border: 1px solid rgba(247, 243, 234, 0.18);
   border-radius: 4px;
-  background: rgba(17, 10, 42, 0.96);
+  background: rgba(11, 13, 18, 0.96);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(12px);
 }
@@ -198,7 +198,7 @@ main,
 .hm-mobile-nav a:hover,
 .hm-mobile-nav a[aria-current="page"] {
   color: #fff;
-  background: rgba(244, 240, 255, 0.08);
+  background: rgba(247, 243, 234, 0.08);
 }
 
 @keyframes hm-nav-enter {

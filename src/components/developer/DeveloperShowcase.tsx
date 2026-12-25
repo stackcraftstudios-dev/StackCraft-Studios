@@ -56,7 +56,7 @@ function material(
 function addEdges(
   parent: THREE.Object3D,
   geometry: THREE.BufferGeometry,
-  color = 0xbfeaff,
+  color = 0xe8c47e,
   opacity = 0.65,
 ) {
   const edges = new THREE.LineSegments(
@@ -72,7 +72,7 @@ function addBox(
   size: [number, number, number],
   position: [number, number, number],
   color: THREE.ColorRepresentation,
-  edgeColor = 0xbfeaff,
+  edgeColor = 0xe8c47e,
 ) {
   const geometry = new THREE.BoxGeometry(...size);
   const mesh = new THREE.Mesh(geometry, material(color));
@@ -86,7 +86,7 @@ function addBox(
 function addLine(
   parent: THREE.Object3D,
   points: [number, number, number][],
-  color = 0xbfeaff,
+  color = 0xe8c47e,
   opacity = 0.65,
 ) {
   const geometry = new THREE.BufferGeometry().setFromPoints(
@@ -104,7 +104,7 @@ function addLabel(
   parent: THREE.Object3D,
   text: string,
   position: [number, number, number],
-  color = "#f4f0ff",
+  color = "#f7f3ea",
   scale: [number, number] = [1.25, 0.55],
 ) {
   const canvas = document.createElement("canvas");
@@ -113,7 +113,7 @@ function addLabel(
   const context = canvas.getContext("2d");
   if (context) {
     context.clearRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = "rgba(10, 7, 24, 0.88)";
+    context.fillStyle = "rgba(11, 13, 18, 0.88)";
     context.fillRect(12, 42, 488, 140);
     context.strokeStyle = color;
     context.lineWidth = 3;
@@ -137,22 +137,22 @@ function addLabel(
 
 function createStackModel() {
   const group = new THREE.Group();
-  const colors = [0x211b38, 0x192b3b, 0x30203a, 0x172b35];
+  const colors = [0x24272e, 0x1b1e24, 0x2b2520, 0x171a20];
   for (let index = 0; index < 4; index += 1) {
     const y = (index - 1.5) * 0.66;
-    addBox(group, [2.65, 0.5, 1.65], [0, y, 0], colors[index], index % 2 ? 0xff9a3c : 0xbfeaff);
+    addBox(group, [2.65, 0.5, 1.65], [0, y, 0], colors[index], index % 2 ? 0xd2a65e : 0xe8c47e);
     const lightGeometry = new THREE.SphereGeometry(0.065, 12, 12);
     const light = new THREE.Mesh(
       lightGeometry,
-      new THREE.MeshBasicMaterial({ color: index % 2 ? 0xff9a3c : 0xbfeaff }),
+      new THREE.MeshBasicMaterial({ color: index % 2 ? 0xd2a65e : 0xe8c47e }),
     );
     light.position.set(-0.98, y, 0.86);
     group.add(light);
-    addLine(group, [[-0.65, y, 0.85], [0.95, y, 0.85]], index % 2 ? 0xff9a3c : 0xbfeaff, 0.7);
+    addLine(group, [[-0.65, y, 0.85], [0.95, y, 0.85]], index % 2 ? 0xd2a65e : 0xe8c47e, 0.7);
   }
-  addLine(group, [[-1.55, -1.35, -0.9], [-1.55, 1.35, -0.9]], 0xff9a3c, 0.9);
-  addLine(group, [[1.55, -1.35, -0.9], [1.55, 1.35, -0.9]], 0xbfeaff, 0.9);
-  addLabel(group, "</>", [0, 1.75, 0], "#bfeaff", [1.1, 0.48]);
+  addLine(group, [[-1.55, -1.35, -0.9], [-1.55, 1.35, -0.9]], 0xd2a65e, 0.9);
+  addLine(group, [[1.55, -1.35, -0.9], [1.55, 1.35, -0.9]], 0xe8c47e, 0.9);
+  addLabel(group, "</>", [0, 1.75, 0], "#e8c47e", [1.1, 0.48]);
   group.rotation.set(-0.18, 0.55, 0.04);
   return group;
 }
@@ -161,10 +161,10 @@ function createOrbitModel() {
   const group = new THREE.Group();
   const core = new THREE.Mesh(
     new THREE.IcosahedronGeometry(0.78, 1),
-    material(0x30203a, { emissive: 0x351b4e, emissiveIntensity: 0.45, metalness: 0.25 }),
+    material(0x2b2520, { emissive: 0x4a3218, emissiveIntensity: 0.45, metalness: 0.25 }),
   );
   group.add(core);
-  const coreEdges = addEdges(group, core.geometry, 0xff9a3c, 0.9);
+  const coreEdges = addEdges(group, core.geometry, 0xd2a65e, 0.9);
   coreEdges.position.copy(core.position);
 
   const ringSettings: Array<[number, number, number, number]> = [
@@ -176,7 +176,7 @@ function createOrbitModel() {
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(radius, tube, 10, 96),
       new THREE.MeshBasicMaterial({
-        color: index === 1 ? 0xff9a3c : 0xbfeaff,
+        color: index === 1 ? 0xd2a65e : 0xe8c47e,
         transparent: true,
         opacity: 0.8,
       }),
@@ -194,13 +194,13 @@ function createOrbitModel() {
   nodePositions.forEach((position, index) => {
     const node = new THREE.Mesh(
       new THREE.OctahedronGeometry(0.2, 0),
-      material(index % 2 ? 0xff9a3c : 0x8ccfff, { emissive: index % 2 ? 0x6b2d0c : 0x123b55, emissiveIntensity: 0.8 }),
+      material(index % 2 ? 0xd2a65e : 0xe8c47e, { emissive: index % 2 ? 0x4a3218 : 0x3a2b18, emissiveIntensity: 0.8 }),
     );
     node.position.set(...position);
     group.add(node);
-    addLine(group, [[0, 0, 0], position], index % 2 ? 0xff9a3c : 0xbfeaff, 0.48);
+    addLine(group, [[0, 0, 0], position], index % 2 ? 0xd2a65e : 0xe8c47e, 0.48);
   });
-  addLabel(group, "{ API }", [0, 2.55, 0], "#ff9a3c", [1.45, 0.62]);
+  addLabel(group, "{ API }", [0, 2.55, 0], "#d2a65e", [1.45, 0.62]);
   group.rotation.set(0.2, -0.35, -0.08);
   return group;
 }
@@ -211,10 +211,10 @@ function createInterfaceModel() {
   const cubeGeometry = new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize);
   const cube = new THREE.Mesh(
     cubeGeometry,
-    material(0x171326, { transparent: true, opacity: 0.92, metalness: 0.35 }),
+    material(0x171a20, { transparent: true, opacity: 0.92, metalness: 0.35 }),
   );
   group.add(cube);
-  addEdges(group, cubeGeometry, 0xbfeaff, 0.85);
+  addEdges(group, cubeGeometry, 0xe8c47e, 0.85);
 
   const faceLabels: Array<[string, [number, number, number], [number, number, number]]> = [
     ["UI", [0, 0, 1.09], [0, 0, 0]],
@@ -225,12 +225,12 @@ function createInterfaceModel() {
   faceLabels.forEach(([text, position, rotation]) => {
     const plane = new THREE.Mesh(
       new THREE.PlaneGeometry(1.45, 1.45),
-      new THREE.MeshBasicMaterial({ color: 0x10152a, transparent: true, opacity: 0.9, side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({ color: 0x14171c, transparent: true, opacity: 0.9, side: THREE.DoubleSide }),
     );
     plane.position.set(...position);
     plane.rotation.set(...rotation);
     group.add(plane);
-    addLabel(group, text, [position[0] * 1.03, position[1], position[2] * 1.03], text === "UI" ? "#ff9a3c" : "#bfeaff", [0.9, 0.4]);
+    addLabel(group, text, [position[0] * 1.03, position[1], position[2] * 1.03], text === "UI" ? "#d2a65e" : "#e8c47e", [0.9, 0.4]);
   });
 
   const panelPositions: Array<[number, number, number]> = [
@@ -238,18 +238,18 @@ function createInterfaceModel() {
     [2.0, -0.65, -0.1],
   ];
   panelPositions.forEach((position, index) => {
-    addBox(group, [1.05, 0.68, 0.08], position, index ? 0x30203a : 0x192b3b, index ? 0xff9a3c : 0xbfeaff);
+    addBox(group, [1.05, 0.68, 0.08], position, index ? 0x2b2520 : 0x1b1e24, index ? 0xd2a65e : 0xe8c47e);
     addLine(
       group,
       [
         [position[0] - 0.32, position[1] + 0.12, position[2] + 0.06],
         [position[0] + 0.32, position[1] + 0.12, position[2] + 0.06],
       ],
-      index ? 0xff9a3c : 0xbfeaff,
+      index ? 0xd2a65e : 0xe8c47e,
       0.8,
     );
   });
-  addLabel(group, "DESIGN / CODE", [0, 2.05, 0], "#f4f0ff", [1.8, 0.58]);
+  addLabel(group, "DESIGN / CODE", [0, 2.05, 0], "#f7f3ea", [1.8, 0.58]);
   group.rotation.set(-0.22, 0.65, 0.04);
   return group;
 }
@@ -273,7 +273,7 @@ function createScene() {
   });
   models.stack.visible = true;
 
-  const grid = new THREE.GridHelper(12, 24, 0x29415a, 0x171b30);
+  const grid = new THREE.GridHelper(12, 24, 0x6b5433, 0x24272e);
   grid.position.y = -2.25;
   const gridMaterial = grid.material as THREE.Material;
   gridMaterial.transparent = true;
@@ -293,18 +293,18 @@ function createScene() {
   particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
   const particles = new THREE.Points(
     particleGeometry,
-    new THREE.PointsMaterial({ color: 0x8ccfff, size: 0.035, transparent: true, opacity: 0.7 }),
+    new THREE.PointsMaterial({ color: 0xe8c47e, size: 0.035, transparent: true, opacity: 0.7 }),
   );
   scene.add(particles);
 
-  scene.add(new THREE.AmbientLight(0x8c9bc4, 1.3));
-  const keyLight = new THREE.DirectionalLight(0xbfeaff, 3.2);
+  scene.add(new THREE.AmbientLight(0xd2a65e, 1.3));
+  const keyLight = new THREE.DirectionalLight(0xe8c47e, 3.2);
   keyLight.position.set(4, 6, 5);
   scene.add(keyLight);
-  const warmLight = new THREE.PointLight(0xff9a3c, 22, 12);
+  const warmLight = new THREE.PointLight(0xd2a65e, 22, 12);
   warmLight.position.set(-4, 1, 3);
   scene.add(warmLight);
-  const fillLight = new THREE.PointLight(0x8ccfff, 18, 12);
+  const fillLight = new THREE.PointLight(0xe8c47e, 18, 12);
   fillLight.position.set(4, -1, 2);
   scene.add(fillLight);
 

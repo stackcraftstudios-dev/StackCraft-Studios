@@ -57,7 +57,7 @@ export function FeatureCard({ data, index }: FeatureCardProps) {
             ? undefined
             : {
                 y: -4,
-                boxShadow: "0 24px 60px rgba(140, 205, 255, 0.1)",
+                boxShadow: "0 24px 60px rgba(210, 166, 94, 0.1)",
                 transition: { duration: 0.25, ease: CARD_EASE },
               }
         }

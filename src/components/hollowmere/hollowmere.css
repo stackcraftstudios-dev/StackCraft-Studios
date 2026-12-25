@@ -1,8 +1,8 @@
 .hm-descent {
-  --night: #110a2a;
-  --ink: #f4f0ff;
-  --soft: rgba(232, 226, 255, 0.78);
-  --ember: #ff9a3c;
+  --night: #0b0d12;
+  --ink: #f7f3ea;
+  --soft: rgba(247, 243, 234, 0.78);
+  --ember: #d2a65e;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --art-h: 56.5476vw;
   position: relative;
@@ -101,12 +101,12 @@
 
 .hm-glow {
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 150, 60, 0.7), rgba(255, 110, 40, 0.22) 50%, transparent);
+  background: radial-gradient(closest-side, rgba(210, 166, 94, 0.7), rgba(178, 122, 50, 0.22) 50%, transparent);
   animation: hm-flicker 2.8s steps(1, end) infinite;
 }
 
 .hm-glow.hm-cold {
-  background: radial-gradient(closest-side, rgba(150, 235, 255, 0.6), rgba(110, 190, 255, 0.2) 50%, transparent);
+  background: radial-gradient(closest-side, rgba(232, 196, 126, 0.6), rgba(210, 166, 94, 0.2) 50%, transparent);
   animation: hm-breathe 3.8s ease-in-out infinite;
 }
 
@@ -116,13 +116,13 @@
 
 .hm-mist {
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(170, 235, 255, 0.55), rgba(120, 200, 255, 0.18) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(232, 196, 126, 0.55), rgba(210, 166, 94, 0.18) 55%, transparent);
   animation: hm-breathe 4.6s ease-in-out infinite;
 }
 
 .hm-moonglow {
   border-radius: 50%;
-  background: radial-gradient(closest-side, transparent 0 62%, rgba(255, 226, 170, 0.32) 70%, rgba(190, 150, 255, 0.12) 85%, transparent 100%);
+  background: radial-gradient(closest-side, transparent 0 62%, rgba(243, 210, 142, 0.32) 70%, rgba(232, 196, 126, 0.12) 85%, transparent 100%);
   animation: hm-breathe 6s ease-in-out infinite;
 }
 
@@ -135,11 +135,11 @@
 }
 
 .hm-ghost {
-  filter: drop-shadow(0 0 10px rgba(170, 235, 255, 0.45));
+  filter: drop-shadow(0 0 10px rgba(232, 196, 126, 0.45));
 }
 
 .hm-bat {
-  filter: drop-shadow(0 0 5px rgba(170, 235, 255, 0.2));
+  filter: drop-shadow(0 0 5px rgba(232, 196, 126, 0.2));
 }
 
 .hm-seam {
@@ -237,7 +237,7 @@
   width: 150px;
   height: 1px;
   margin: 20px 0 22px;
-  background: rgba(244, 240, 255, 0.45);
+  background: rgba(247, 243, 234, 0.45);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 1100ms var(--ease) 160ms;
@@ -305,7 +305,7 @@
 }
 
 .hm-btn-ghost {
-  border-color: rgba(244, 240, 255, 0.6);
+  border-color: rgba(247, 243, 234, 0.6);
   background: transparent;
   color: var(--ink);
 }
@@ -361,7 +361,7 @@
 
 .hm-hero-kicker {
   margin: 0 0 12px;
-  color: rgba(244, 240, 255, 0.82);
+  color: rgba(247, 243, 234, 0.82);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.28em;
@@ -374,15 +374,15 @@
   align-items: center;
   margin-bottom: 12px;
   padding: 0 8px;
-  border: 1px solid rgba(140, 205, 255, 0.35);
+  border: 1px solid rgba(210, 166, 94, 0.35);
   border-radius: 3px;
-  background: rgba(17, 10, 42, 0.36);
-  color: #bfeaff;
+  background: rgba(11, 13, 18, 0.36);
+  color: #e8c47e;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 9px;
   letter-spacing: 0.04em;
   line-height: 1;
-  box-shadow: 0 0 18px rgba(140, 205, 255, 0.08);
+  box-shadow: 0 0 18px rgba(210, 166, 94, 0.08);
 }
 
 #hero-title {
@@ -397,7 +397,7 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: calc(var(--ls) + var(--lsx));
-  text-shadow: 0 2px 0 rgba(17, 10, 42, 0.7), 0 0 40px rgba(120, 90, 255, 0.45);
+  text-shadow: 0 2px 0 rgba(11, 13, 18, 0.7), 0 0 40px rgba(210, 166, 94, 0.45);
   white-space: nowrap;
   perspective: 900px;
   pointer-events: auto;
@@ -425,15 +425,15 @@
 .hm-letter-inner--accent {
   --letter-color: var(--ember);
   color: var(--letter-color);
-  text-shadow: 0 0 26px rgba(255, 154, 60, 0.38);
+  text-shadow: 0 0 26px rgba(210, 166, 94, 0.38);
 }
 
 .hm-letter-inner:hover {
   color: var(--letter-color);
   text-shadow:
-    -2px 0 rgba(140, 205, 255, 0.8),
-    2px 0 rgba(255, 154, 60, 0.75),
-    0 0 28px rgba(190, 150, 255, 0.65);
+    -2px 0 rgba(210, 166, 94, 0.8),
+    2px 0 rgba(210, 166, 94, 0.75),
+    0 0 28px rgba(232, 196, 126, 0.65);
   transform: translate3d(0, -4px, 24px) rotateX(10deg) rotateY(-8deg);
 }
 
@@ -468,7 +468,7 @@
   color: var(--soft);
   font-size: 14px;
   line-height: 1.55;
-  text-shadow: 0 2px 18px rgba(17, 10, 42, 0.8);
+  text-shadow: 0 2px 18px rgba(11, 13, 18, 0.8);
 }
 
 .hm-hero-actions {
@@ -486,7 +486,7 @@
   min-height: 44px;
   align-items: center;
   gap: 8px;
-  color: rgba(244, 240, 255, 0.82);
+  color: rgba(247, 243, 234, 0.82);
   font-size: 10px;
   letter-spacing: 0.2em;
   text-decoration: none;
@@ -522,7 +522,7 @@
   opacity: 0;
   pointer-events: none;
   mix-blend-mode: screen;
-  background: radial-gradient(closest-side, rgba(255, 170, 90, 0.16), rgba(255, 140, 70, 0.06) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(232, 196, 126, 0.16), rgba(210, 166, 94, 0.06) 55%, transparent);
   transition: opacity 300ms;
 }
 
@@ -594,8 +594,8 @@
     width: auto;
     max-width: none;
     padding: 18px;
-    border: 1px solid rgba(244, 240, 255, 0.1);
-    background: linear-gradient(rgba(17, 10, 42, 0.78), rgba(17, 10, 42, 0.5));
+    border: 1px solid rgba(247, 243, 234, 0.1);
+    background: linear-gradient(rgba(11, 13, 18, 0.78), rgba(11, 13, 18, 0.5));
     backdrop-filter: blur(2px);
   }
 
@@ -661,9 +661,9 @@
     width: auto;
     max-width: 430px;
     padding: 14px 16px;
-    border: 1px solid rgba(244, 240, 255, 0.12);
+    border: 1px solid rgba(247, 243, 234, 0.12);
     border-radius: 6px;
-    background: linear-gradient(135deg, rgba(17, 10, 42, 0.96), rgba(17, 10, 42, 0.88));
+    background: linear-gradient(135deg, rgba(11, 13, 18, 0.96), rgba(11, 13, 18, 0.88));
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
     backdrop-filter: blur(8px);
   }
@@ -671,7 +671,7 @@
   .hm-hero-description > p {
     color: var(--ink);
     font-size: 13px;
-    text-shadow: 0 2px 8px rgba(17, 10, 42, 0.95), 0 0 18px rgba(17, 10, 42, 0.9);
+    text-shadow: 0 2px 8px rgba(11, 13, 18, 0.95), 0 0 18px rgba(11, 13, 18, 0.9);
   }
 
   .hm-hero-description .hm-text-link {

@@ -33,22 +33,22 @@ const makeFallSprite = (kind: FallKind, second: boolean) => {
   const gradient = context.createLinearGradient(0, 0, 0, 160);
   if (kind === "ghost") {
     if (second) {
-      gradient.addColorStop(0, "rgba(120,190,255,0)");
-      gradient.addColorStop(0.5, "rgba(140,215,255,.8)");
-      gradient.addColorStop(1, "rgba(90,150,255,0)");
+      gradient.addColorStop(0, "rgba(232, 196, 126,0)");
+      gradient.addColorStop(0.5, "rgba(243, 210, 142,.8)");
+      gradient.addColorStop(1, "rgba(178, 122, 50,0)");
     } else {
-      gradient.addColorStop(0, "rgba(190,240,255,0)");
-      gradient.addColorStop(0.35, "rgba(210,248,255,.95)");
-      gradient.addColorStop(1, "rgba(120,200,255,0)");
+      gradient.addColorStop(0, "rgba(247, 243, 234,0)");
+      gradient.addColorStop(0.35, "rgba(247, 243, 234,.95)");
+      gradient.addColorStop(1, "rgba(210, 166, 94,0)");
     }
   } else if (second) {
-    gradient.addColorStop(0, "rgba(255,120,30,0)");
-    gradient.addColorStop(0.5, "rgba(255,150,50,.9)");
-    gradient.addColorStop(1, "rgba(255,80,20,0)");
+    gradient.addColorStop(0, "rgba(178, 122, 50,0)");
+    gradient.addColorStop(0.5, "rgba(232, 196, 126,.9)");
+    gradient.addColorStop(1, "rgba(178, 122, 50,0)");
   } else {
-    gradient.addColorStop(0, "rgba(255,190,80,0)");
-    gradient.addColorStop(0.4, "rgba(255,236,150,1)");
-    gradient.addColorStop(1, "rgba(255,120,30,0)");
+    gradient.addColorStop(0, "rgba(232, 196, 126,0)");
+    gradient.addColorStop(0.4, "rgba(243, 210, 142,1)");
+    gradient.addColorStop(1, "rgba(178, 122, 50,0)");
   }
   context.fillStyle = gradient;
   context.fillRect(0, 0, 8, 160);
@@ -116,11 +116,11 @@ export function FallCanvas({
     const drawWaterBody = () => {
       if (!body) return;
       const gradient = context.createLinearGradient(0, 0, width, 0);
-      gradient.addColorStop(0, "rgba(80,150,255,0)");
-      gradient.addColorStop(0.18, "rgba(90,175,255,.7)");
-      gradient.addColorStop(0.5, "rgba(175,238,255,.96)");
-      gradient.addColorStop(0.82, "rgba(90,175,255,.7)");
-      gradient.addColorStop(1, "rgba(80,150,255,0)");
+      gradient.addColorStop(0, "rgba(178, 122, 50,0)");
+      gradient.addColorStop(0.18, "rgba(210, 166, 94,.7)");
+      gradient.addColorStop(0.5, "rgba(243, 210, 142,.96)");
+      gradient.addColorStop(0.82, "rgba(210, 166, 94,.7)");
+      gradient.addColorStop(1, "rgba(178, 122, 50,0)");
       context.fillStyle = gradient;
       context.fillRect(0, 0, width, height);
     };
@@ -243,7 +243,7 @@ export function ParticleCanvas({ kind, count, box, className = "" }: ParticleCan
         let y = by + particle.v * bh;
         let radius = 1 + particle.r * 2;
         let alpha = 0.5;
-        let color = "190,240,255";
+        let color = "243,210,142";
 
         if (kind === "wisp") {
           const v = 0.35 + mod(particle.v - time * 0.02 * particle.speed - 0.35, 0.65);
@@ -257,14 +257,14 @@ export function ParticleCanvas({ kind, count, box, className = "" }: ParticleCan
           y = by + v * bh;
           radius = 0.6 + particle.r * 1.4;
           alpha = 0.25 + particle.r * 0.5;
-          color = "170,225,255";
+          color = "232,196,126";
         } else if (kind === "spray") {
           const life = mod(time * particle.speed * 0.8 + particle.phase, 1);
           x = bx + particle.u * bw + (particle.r - 0.5) * 0.6 * bw * life;
           y = by + particle.v * bh + life * life * 0.9 * bh;
           radius = 0.7 + particle.r * 1.6;
           alpha = 1 - life;
-          color = "200,245,255";
+          color = "247,243,234";
         } else if (kind === "bubble") {
           const life = mod(time * particle.speed * 0.16 + particle.phase, 1);
           x = bx + (particle.u + Math.sin(1.4 * time + particle.phase) * 0.03) * bw;
@@ -279,14 +279,14 @@ export function ParticleCanvas({ kind, count, box, className = "" }: ParticleCan
             y,
             radius,
           );
-          gradient.addColorStop(0, `rgba(255,240,180,${alpha})`);
-          gradient.addColorStop(0.45, `rgba(255,170,70,${alpha * 0.55})`);
-          gradient.addColorStop(1, "rgba(255,170,70,0)");
+          gradient.addColorStop(0, `rgba(243, 210, 142,${alpha})`);
+          gradient.addColorStop(0.45, `rgba(210, 166, 94,${alpha * 0.55})`);
+          gradient.addColorStop(1, "rgba(210, 166, 94,0)");
           context.fillStyle = gradient;
           context.beginPath();
           context.arc(x, y, radius, 0, Math.PI * 2);
           context.fill();
-          context.fillStyle = `rgba(255,248,210,${alpha * 0.65})`;
+          context.fillStyle = `rgba(247, 243, 234,${alpha * 0.65})`;
           context.beginPath();
           context.arc(x - radius * 0.3, y - radius * 0.3, Math.max(0.5, radius * 0.16), 0, Math.PI * 2);
           context.fill();
@@ -297,7 +297,7 @@ export function ParticleCanvas({ kind, count, box, className = "" }: ParticleCan
           y = by + particle.v * bh;
           alpha = Math.max(0, Math.sin(time * (1.2 + particle.r * 2) + particle.phase)) * 0.8;
           const length = (12 + particle.r * 20) * (0.5 + spread);
-          context.fillStyle = `rgba(255,240,205,${alpha})`;
+          context.fillStyle = `rgba(247, 243, 234,${alpha})`;
           context.fillRect(x - length / 2, y, length, 1.2);
           return;
         }

@@ -16,8 +16,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #0b0d12;
+  color: #f7f3ea;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -28,7 +28,7 @@ body {
 
 #root {
   min-height: 100vh;
-  background-color: #000000;
+  background-color: #0b0d12;
 }
 
 main:focus {
@@ -36,7 +36,7 @@ main:focus {
 }
 
 main:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid #f7f3ea;
   outline-offset: -2px;
 }
 
@@ -46,8 +46,8 @@ main:focus-visible {
 }
 
 ::selection {
-  background: #ffffff;
-  color: #000000;
+  background: #f7f3ea;
+  color: #0b0d12;
 }
 
 .skip-link {
@@ -57,9 +57,9 @@ main:focus-visible {
   z-index: 100;
   transform: translateY(-200%);
   border-radius: 9999px;
-  background: #ffffff;
+  background: #f7f3ea;
   padding: 0.75rem 1rem;
-  color: #000000;
+  color: #0b0d12;
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;

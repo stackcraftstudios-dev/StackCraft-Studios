@@ -55,7 +55,7 @@ export function VideoFeatureCard({ index }: VideoFeatureCardProps) {
           <h3
             id="feature-video-title"
             className="pointer-events-auto text-lg font-medium sm:text-xl"
-            style={{ color: "#E1E0CC" }}
+            style={{ color: "#f7f3ea" }}
           >
             <Link
               to="/services#business-websites"

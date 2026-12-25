@@ -4,8 +4,8 @@
  * night/paper sections. The Hollowmere artwork and motion remain in place.
  */
 .hm-internal-page {
-  --home-black: #110a2a;
-  --home-paper: #f4f0ff;
+  --home-black: #0b0d12;
+  --home-paper: #f7f3ea;
 }
 
 /* Full-bleed hero --------------------------------------------------------- */
@@ -22,8 +22,8 @@
 
 .hm-internal-page .hm-page-art-shade {
   background:
-    linear-gradient(180deg, rgba(17, 10, 42, 0.42) 0%, rgba(17, 10, 42, 0.08) 42%, rgba(17, 10, 42, 0.86) 100%),
-    linear-gradient(90deg, rgba(17, 10, 42, 0.48) 0%, transparent 58%, rgba(17, 10, 42, 0.2) 100%);
+    linear-gradient(180deg, rgba(11, 13, 18, 0.42) 0%, rgba(11, 13, 18, 0.08) 42%, rgba(11, 13, 18, 0.86) 100%),
+    linear-gradient(90deg, rgba(11, 13, 18, 0.48) 0%, transparent 58%, rgba(11, 13, 18, 0.2) 100%);
 }
 
 .hm-internal-page .hm-internal-hero__inner {
@@ -44,7 +44,7 @@
 
 .hm-internal-page .hm-page-heading .hm-kicker {
   margin: 0 0 18px;
-  color: rgba(244, 240, 255, 0.8);
+  color: rgba(247, 243, 234, 0.8);
   font-size: 11px;
   letter-spacing: 0.28em;
 }
@@ -88,7 +88,7 @@
   max-width: 420px;
   justify-self: end;
   padding: 24px;
-  background: rgba(17, 10, 42, 0.66);
+  background: rgba(11, 13, 18, 0.66);
   backdrop-filter: blur(10px);
 }
 
@@ -98,13 +98,13 @@
 
 /* Editorial sections ------------------------------------------------------ */
 .hm-internal-page .hm-section {
-  --content-ink: #f4f0ff;
-  --content-soft: rgba(244, 240, 255, 0.72);
-  --content-muted: rgba(244, 240, 255, 0.52);
-  --content-line: rgba(244, 240, 255, 0.18);
-  --content-panel: rgba(244, 240, 255, 0.035);
+  --content-ink: #f7f3ea;
+  --content-soft: rgba(247, 243, 234, 0.72);
+  --content-muted: rgba(247, 243, 234, 0.52);
+  --content-line: rgba(247, 243, 234, 0.18);
+  --content-panel: rgba(247, 243, 234, 0.035);
   --content-input: rgba(0, 0, 0, 0.28);
-  --content-button-bg: #f4f0ff;
+  --content-button-bg: #f7f3ea;
   --content-button-fg: #000;
   padding: clamp(80px, 8vw, 128px) 4vw;
   border-top: 1px solid var(--content-line);
@@ -120,15 +120,15 @@
   --content-panel: rgba(0, 0, 0, 0.035);
   --content-input: rgba(0, 0, 0, 0.04);
   --content-button-bg: #000;
-  --content-button-fg: #f4f0ff;
+  --content-button-fg: #f7f3ea;
   border-top-color: var(--content-line);
   background: var(--home-paper);
 }
 
 .hm-internal-page .hm-section--glow {
   background:
-    radial-gradient(circle at 88% 8%, rgba(255, 154, 60, 0.06), transparent 30%),
-    radial-gradient(circle at 8% 92%, rgba(140, 205, 255, 0.05), transparent 34%),
+    radial-gradient(circle at 88% 8%, rgba(210, 166, 94, 0.06), transparent 30%),
+    radial-gradient(circle at 8% 92%, rgba(210, 166, 94, 0.05), transparent 34%),
     var(--home-black);
 }
 
@@ -470,8 +470,8 @@
 
   .hm-internal-page .hm-page-art-shade {
     background:
-      linear-gradient(180deg, rgba(17, 10, 42, 0.46) 0%, rgba(17, 10, 42, 0.18) 42%, rgba(17, 10, 42, 0.9) 100%),
-      linear-gradient(90deg, rgba(17, 10, 42, 0.5), rgba(17, 10, 42, 0.2));
+      linear-gradient(180deg, rgba(11, 13, 18, 0.46) 0%, rgba(11, 13, 18, 0.18) 42%, rgba(11, 13, 18, 0.9) 100%),
+      linear-gradient(90deg, rgba(11, 13, 18, 0.5), rgba(11, 13, 18, 0.2));
   }
 
   .hm-internal-page .hm-internal-hero__inner {
