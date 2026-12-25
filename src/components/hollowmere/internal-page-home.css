@@ -1,11 +1,11 @@
 /*
  * Bring the internal routes into the same visual rhythm as the home page:
  * a full-bleed illustrated hero, Inter editorial copy, and alternating
- * night/paper sections. The Hollowmere artwork and motion remain in place.
+ * night/raised sections. The Hollowmere artwork and motion remain in place.
  */
 .hm-internal-page {
   --home-black: #0b0d12;
-  --home-paper: #f7f3ea;
+  --home-raised: #171a20;
 }
 
 /* Full-bleed hero --------------------------------------------------------- */
@@ -105,7 +105,7 @@
   --content-panel: rgba(247, 243, 234, 0.035);
   --content-input: rgba(0, 0, 0, 0.28);
   --content-button-bg: #f7f3ea;
-  --content-button-fg: #000;
+  --content-button-fg: #0b0d12;
   padding: clamp(80px, 8vw, 128px) 4vw;
   border-top: 1px solid var(--content-line);
   background: var(--home-black);
@@ -113,16 +113,16 @@
 }
 
 .hm-internal-page .hm-section--raised {
-  --content-ink: #000;
-  --content-soft: rgba(0, 0, 0, 0.68);
-  --content-muted: rgba(0, 0, 0, 0.52);
-  --content-line: rgba(0, 0, 0, 0.16);
-  --content-panel: rgba(0, 0, 0, 0.035);
-  --content-input: rgba(0, 0, 0, 0.04);
-  --content-button-bg: #000;
-  --content-button-fg: #f7f3ea;
+  --content-ink: #f7f3ea;
+  --content-soft: rgba(247, 243, 234, 0.72);
+  --content-muted: rgba(247, 243, 234, 0.58);
+  --content-line: rgba(247, 243, 234, 0.18);
+  --content-panel: rgba(247, 243, 234, 0.035);
+  --content-input: rgba(0, 0, 0, 0.28);
+  --content-button-bg: #f7f3ea;
+  --content-button-fg: #0b0d12;
   border-top-color: var(--content-line);
-  background: var(--home-paper);
+  background: var(--home-raised);
 }
 
 .hm-internal-page .hm-section--glow {
@@ -280,8 +280,8 @@
 }
 
 .hm-internal-page .hm-section .hm-input option {
-  background: var(--home-paper);
-  color: #000;
+  background: var(--home-raised);
+  color: var(--content-ink);
 }
 
 .hm-internal-page .hm-section .hm-form-status {

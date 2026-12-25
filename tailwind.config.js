@@ -5,6 +5,7 @@ export default {
     extend: {
       colors: {
         black: "#0b0d12",
+        raised: "#171a20",
         white: "#f7f3ea",
         primary: "#f7f3ea",
         gold: "#d2a65e",
